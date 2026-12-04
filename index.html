@@ -1,42 +1,37 @@
 ```html
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BYSKATE.OS — Magical Vaporwave Vision-to-Launch Studio | Skate Byrne</title>
-  <meta name="description" content="Magical Vaporwave Pixel OS studio for creators, streamers, and indie founders—translating brand essence and raw MVPs into cohesive identities, custom-engineered landing pages, and merch drops today." />
-
+  <title>BY SKATE — Issue No. 04 | Riso Zine & Creative Dev Studio</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Silkscreen, Press Start 2P, Space Grotesk, JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Google Fonts: Playfair Display, Space Grotesk, IBM Plex Mono, Silkscreen -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            cobalt: '#006EE9',
-            cerulean: '#0080FF',
-            pinkpop: '#FF9CE3',
-            pinksoft: '#FFA8E8',
-            pinklight: '#FFD6F4',
-            lavender: '#9D7BFF',
-            violet: '#E8A0FF',
-            royal: '#000181',
-            deepblue: '#1D2299',
-            cyanmagic: '#7CE8FF',
-            lime: '#D0FFA4'
+            paper: '#FAF6EE',
+            paperDark: '#F1EAD8',
+            risoPink: '#FF3B9A',
+            risoViolet: '#E8A0FF',
+            risoBlue: '#006EE9',
+            nightSkies: '#000181',
+            powderLime: '#D0FFA4',
+            sunnyYellow: '#FFE853',
+            inkBlack: '#181822'
           },
           fontFamily: {
-            pixel: ['Silkscreen', 'monospace'],
-            arcade: ['"Press Start 2P"', 'monospace'],
-            sans: ['Space Grotesk', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+            pixel: ['"Silkscreen"', 'monospace']
           }
         }
       }
@@ -44,18 +39,14 @@
   </script>
 
   <style>
+    /* Base Paper & Tactile Riso Styling */
     :root {
-      --cobalt: #006EE9;
-      --cerulean: #0080FF;
-      --pinkpop: #FF9CE3;
-      --pinksoft: #FFA8E8;
-      --pinklight: #FFD6F4;
-      --lavender: #9D7BFF;
-      --violet: #E8A0FF;
-      --royal: #000181;
-      --deepblue: #1D2299;
-      --cyanmagic: #7CE8FF;
-      --lime: #D0FFA4;
+      --riso-pink: #FF3B9A;
+      --riso-blue: #006EE9;
+      --riso-yellow: #FFE853;
+      --riso-lime: #D0FFA4;
+      --night-skies: #000181;
+      --paper: #FAF6EE;
     }
 
     * {
@@ -63,1215 +54,1288 @@
     }
 
     body {
-      background-color: var(--cerulean);
+      background-color: #14141F;
       background-image:
-        radial-gradient(circle at 18% 12%, rgba(255, 156, 227, 0.28) 0%, transparent 32%),
-        radial-gradient(circle at 85% 22%, rgba(157, 123, 255, 0.35) 0%, transparent 38%),
-        linear-gradient(180deg, #0080FF 0%, #006EE9 55%, #0058CC 100%);
-      color: var(--royal);
-      font-family: 'Space Grotesk', sans-serif;
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-
-    /* Pixel Grid Overlay */
-    .pixel-grid-bg {
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+        radial-gradient(rgba(255, 59, 154, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(0, 110, 233, 0.16) 1px, #14141F 1px);
       background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      font-family: 'Space Grotesk', sans-serif;
+      color: #000181;
+      overflow-x: hidden;
     }
 
-    /* Classic Stepped Vaporwave Pixel Window Frame */
-    .pixel-window {
-      border: 3px solid var(--royal);
-      box-shadow:
-        inset 2px 2px 0px #FFFFFF,
-        inset -2px -2px 0px var(--lavender),
-        6px 6px 0px var(--royal);
-      background-color: var(--pinklight);
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    /* Subtle Paper Grain Overlay */
+    .paper-grain {
+      background-color: #FAF6EE;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.065'/%3E%3C/svg%3E");
     }
 
-    .pixel-window.window-focused {
-      box-shadow:
-        inset 2px 2px 0px #FFFFFF,
-        inset -2px -2px 0px var(--pinkpop),
-        9px 9px 0px var(--royal),
-        0 0 22px rgba(255, 156, 227, 0.65);
+    /* Halftone Dot Pattern */
+    .halftone-pink {
+      background-image: radial-gradient(#FF3B9A 1.35px, transparent 1.35px);
+      background-size: 6px 6px;
     }
 
-    /* Pixel Titlebar */
-    .pixel-titlebar {
-      background: linear-gradient(90deg, var(--pinkpop) 0%, var(--violet) 55%, var(--cyanmagic) 100%);
-      border-bottom: 3px solid var(--royal);
-      user-select: none;
+    .halftone-blue {
+      background-image: radial-gradient(#006EE9 1.25px, transparent 1.25px);
+      background-size: 6px 6px;
     }
 
-    .pixel-titlebar-blue {
-      background: linear-gradient(90deg, var(--royal) 0%, var(--lavender) 70%, var(--pinkpop) 100%);
-      border-bottom: 3px solid var(--royal);
-      color: #FFFFFF;
-      user-select: none;
+    .halftone-yellow {
+      background-image: radial-gradient(#FFE853 1.5px, transparent 1.5px);
+      background-size: 7px 7px;
     }
 
-    /* Pixel Control Buttons (Minimize / Maximize / Close) */
-    .win-ctrl {
-      width: 22px;
-      height: 22px;
-      border: 2px solid var(--royal);
-      background-color: var(--pinklight);
-      box-shadow: inset 1px 1px 0px #FFFFFF, inset -1px -1px 0px var(--lavender);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Silkscreen', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      line-height: 1;
-      color: var(--royal);
-      cursor: pointer;
+    /* Center Book Spine Gutter on Desktop */
+    @media (min-width: 1024px) {
+      .book-gutter-left {
+        box-shadow: inset -24px 0 32px -18px rgba(0, 1, 129, 0.16);
+        border-right: 1px dashed rgba(0, 1, 129, 0.28);
+      }
+      .book-gutter-right {
+        box-shadow: inset 24px 0 32px -18px rgba(0, 1, 129, 0.16);
+      }
     }
 
-    .win-ctrl:hover {
-      background-color: var(--cyanmagic);
+    /* Riso Ink Overprint & Misregistration Mode */
+    .riso-shadow-pink {
+      box-shadow: 4px 4px 0px #FF3B9A;
+    }
+    .riso-shadow-blue {
+      box-shadow: 4px 4px 0px #006EE9;
+    }
+    .riso-shadow-lime {
+      box-shadow: 4px 4px 0px #D0FFA4, 4px 4px 0px 1.5px #000181;
     }
 
-    .win-ctrl:active {
-      box-shadow: inset 1px 1px 0px var(--royal);
-      transform: translate(1px, 1px);
+    body.misregister-active .riso-title-overprint {
+      text-shadow: -2.5px 1.5px 0px rgba(255, 59, 154, 0.75), 2.5px -1.5px 0px rgba(0, 110, 233, 0.75);
+    }
+    body.misregister-active .riso-card-shift {
+      transform: translate(-2px, 2px);
+      box-shadow: 6px -3px 0px rgba(255, 59, 154, 0.85), -3px 5px 0px rgba(0, 110, 233, 0.75);
+    }
+    body.misregister-active .riso-ink-plate {
+      transform: translate(3px, -2px);
     }
 
-    /* Tactile Pixel Button */
-    .pixel-btn {
-      border: 2.5px solid var(--royal);
-      box-shadow:
-        inset 2px 2px 0px rgba(255, 255, 255, 0.85),
-        inset -2px -2px 0px rgba(29, 34, 153, 0.35),
-        4px 4px 0px var(--royal);
-      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.12s ease;
-      cursor: pointer;
+    /* Washi / Masking Tape Strip */
+    .washi-tape {
+      background: rgba(232, 160, 255, 0.72);
+      mix-blend-mode: multiply;
+      backdrop-filter: blur(1px);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
     }
 
-    .pixel-btn:hover {
-      transform: translate(-2px, -2px);
-      box-shadow:
-        inset 2px 2px 0px rgba(255, 255, 255, 0.95),
-        inset -2px -2px 0px rgba(29, 34, 153, 0.35),
-        6px 6px 0px var(--royal);
-      filter: brightness(1.04);
+    /* Retro Win95 / Y2K OS Titlebar */
+    .y2k-titlebar {
+      background: linear-gradient(90deg, #000181 0%, #006EE9 60%, #FF3B9A 100%);
     }
 
-    .pixel-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: inset 2px 2px 0px var(--royal);
-    }
-
-    /* Beveled Inset Screen Panel */
-    .pixel-inset {
-      border: 2.5px solid var(--royal);
-      box-shadow: inset 3px 3px 0px rgba(0, 1, 129, 0.22), inset -2px -2px 0px #FFFFFF;
-    }
-
-    /* Desktop Shortcut Icon Hover */
-    .desktop-icon {
-      transition: transform 0.14s ease;
-    }
-
-    .desktop-icon:hover {
-      transform: translateY(-2px);
-    }
-
-    .desktop-icon:hover .icon-label {
-      background-color: var(--royal);
-      color: var(--pinkpop);
-    }
-
-    /* Twinkling Magical Stars */
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.25; transform: scale(0.85); }
-      50% { opacity: 1; transform: scale(1.2); }
-    }
-
-    .star-twinkle {
-      animation: twinkle 2.8s ease-in-out infinite;
-    }
-
-    @keyframes floatCloud {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-
-    .cloud-float {
-      animation: floatCloud 5s ease-in-out infinite;
-    }
-
-    /* Marquee Ticker */
-    @keyframes marquee {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .animate-marquee {
-      display: flex;
-      width: max-content;
-      animation: marquee 26s linear infinite;
-    }
-
-    .animate-marquee:hover {
-      animation-play-state: paused;
-    }
-
-    /* Sparkle Cursor Particle */
-    .magic-sparkle {
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      font-family: 'Silkscreen', monospace;
-      font-weight: 700;
-      user-select: none;
-      animation: sparkleFade 750ms ease-out forwards;
-    }
-
-    @keyframes sparkleFade {
+    /* Smooth Spread Flip Entrance */
+    @keyframes pageTurnIn {
       0% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        opacity: 0;
+        transform: perspective(1200px) rotateY(-4deg) translateY(6px);
       }
       100% {
-        opacity: 0;
-        transform: translate(-50%, -135%) scale(0.4) rotate(25deg);
+        opacity: 1;
+        transform: perspective(1200px) rotateY(0deg) translateY(0);
       }
     }
 
-    /* Taskbar Inset Button */
-    .taskbar-tab {
-      border: 2px solid var(--royal);
-      box-shadow: inset 1px 1px 0px #FFFFFF, inset -1px -1px 0px var(--lavender);
+    .spread-animate {
+      animation: pageTurnIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .taskbar-tab.active {
-      background-color: var(--pinkpop);
-      box-shadow: inset 2px 2px 0px var(--royal), inset -1px -1px 0px #FFFFFF;
+    /* Corner Crop Marks */
+    .crop-mark {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .crop-mark::before,
+    .crop-mark::after {
+      content: '';
+      position: absolute;
+      background-color: #000181;
+      opacity: 0.45;
+    }
+    .crop-mark::before {
+      top: 6px;
+      left: 0;
+      width: 14px;
+      height: 1px;
+    }
+    .crop-mark::after {
+      top: 0;
+      left: 6px;
+      width: 1px;
+      height: 14px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF6EE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FF3B9A;
+      border-radius: 9999px;
     }
   </style>
 </head>
-<body class="pixel-grid-bg pb-20 antialiased selection:bg-pinkpop selection:text-royal">
+<body class="min-h-screen flex flex-col items-center justify-start py-2 px-2 sm:py-5 sm:px-4 md:px-6 selection:bg-risoPink selection:text-white">
 
-  <!-- Ambient Magical Vaporwave Sky Decorations (Crescent Moon, Pixel Clouds, Twinkling Stars) -->
-  <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-    <!-- Pixel Crescent Moon SVG -->
-    <svg class="cloud-float absolute top-14 right-6 h-16 w-16 opacity-80 sm:right-14 sm:h-24 sm:w-24" viewBox="0 0 16 16" shape-rendering="crispEdges">
-      <path fill="#FFD6F4" d="M6 1h4v1H8v1H7v2H6v6h1v2h1v1h2v1H6v-1H4v-2H3V4h1V2h2V1z"/>
-      <path fill="#FF9CE3" d="M5 2h1v2H5v8h1v2H5v-1H4v-2H3V5h1V3h1V2z"/>
-    </svg>
+  <!-- Main Zine Wrapper -->
+  <div class="w-full max-w-6xl flex flex-col">
 
-    <!-- Pixel Cloud SVG Top Left -->
-    <svg class="cloud-float absolute top-28 left-4 h-12 w-28 opacity-55 sm:left-24 sm:h-16 sm:w-36" style="animation-delay: 1.2s;" viewBox="0 0 24 10" shape-rendering="crispEdges">
-      <path fill="#FFA8E8" d="M6 2h5v1h3v1h4v1h3v3H2V6h2V4h2V2z"/>
-      <path fill="#FFD6F4" d="M7 3h4v1h3v1h3v1H4V5h2V4h1V3z"/>
-    </svg>
+    <!-- SINGLE-ROW TOP BINDER / TAB NAVIGATION BAR -->
+    <nav aria-label="Zine Sections" class="w-full flex items-end justify-between gap-1 sm:gap-2 px-1 sm:px-3 z-30">
+      <!-- 4 Physical Zine Tab Dividers (Strict Single Row on Mobile & Desktop) -->
+      <div class="flex items-end gap-1 sm:gap-1.5 flex-1 min-w-0">
+        <button
+          onclick="switchSpread(0)"
+          id="tab-0"
+          class="zine-tab flex-1 sm:flex-initial px-2 sm:px-4 py-2 sm:py-2.5 rounded-t-xl border-2 border-b-0 border-nightSkies font-mono text-[10px] sm:text-xs font-bold tracking-tight transition-all truncate bg-paper text-nightSkies translate-y-[2px]"
+          aria-selected="true"
+        >
+          <span class="text-risoPink">01.</span>INDEX
+        </button>
 
-    <!-- Twinkling Pixel Stars -->
-    <span class="star-twinkle absolute top-20 left-[22%] font-pixel text-sm text-pinklight">✦</span>
-    <span class="star-twinkle absolute top-40 right-[26%] font-pixel text-base text-cyanmagic" style="animation-delay: 0.7s;">✧</span>
-    <span class="star-twinkle absolute top-[55%] left-[8%] font-pixel text-xs text-pinkpop" style="animation-delay: 1.4s;">✦</span>
-    <span class="star-twinkle absolute bottom-28 right-[12%] font-pixel text-sm text-lime" style="animation-delay: 2.1s;">★</span>
-    <span class="star-twinkle absolute top-[32%] left-[48%] font-pixel text-xs text-white" style="animation-delay: 1.8s;">+</span>
-  </div>
+        <button
+          onclick="switchSpread(1)"
+          id="tab-1"
+          class="zine-tab flex-1 sm:flex-initial px-2 sm:px-4 py-2 sm:py-2.5 rounded-t-xl border-2 border-b-0 border-nightSkies font-mono text-[10px] sm:text-xs font-bold tracking-tight transition-all truncate bg-powderLime text-nightSkies hover:-translate-y-0.5"
+          aria-selected="false"
+        >
+          <span class="text-risoBlue">02.</span>APPS
+        </button>
 
-  <!-- Non-Blocking Vaporwave Pixel Toast Notification -->
-  <div id="toast" role="status" aria-live="polite" class="fixed bottom-16 right-4 z-50 hidden max-w-sm rounded-none bg-pinklight p-3.5 text-royal pixel-window window-focused">
-    <div class="flex items-center gap-3">
-      <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center border-2 border-royal bg-cyanmagic font-pixel text-xs font-bold text-royal">✦</span>
-      <p id="toast-msg" class="font-pixel text-xs font-bold leading-snug">Spell copied to clipboard!</p>
-    </div>
-  </div>
+        <button
+          onclick="switchSpread(2)"
+          id="tab-2"
+          class="zine-tab flex-1 sm:flex-initial px-2 sm:px-4 py-2 sm:py-2.5 rounded-t-xl border-2 border-b-0 border-nightSkies font-mono text-[10px] sm:text-xs font-bold tracking-tight transition-all truncate bg-risoViolet text-nightSkies hover:-translate-y-0.5"
+          aria-selected="false"
+        >
+          <span class="text-nightSkies">03.</span>CLOSET
+        </button>
 
-  <!-- TOP MAGICAL OS TICKER BAR -->
-  <header class="sticky top-0 z-40 border-b-[3px] border-royal bg-royal text-pinkpop">
-    <div class="overflow-hidden py-1.5">
-      <div class="animate-marquee font-pixel text-[11px] tracking-wider uppercase">
-        <span class="mx-5">✦ BYSKATE.OS v95.9 // MAGICAL VAPORWAVE VISION-TO-LAUNCH STUDIO // SLOTS OPEN TODAY</span>
-        <span class="mx-5 text-cyanmagic">★ BRAND_MARK.EXE ($50) • LANDING_PAGE.HTML ($150) • MERCH_DROP.ZIP ($250) • FULL_SITE.ISO ($450)</span>
-        <span class="mx-5 text-lime">✦ NO WATERMARKS • CUSTOM CRAFT • SAME-DAY ENGINEERING</span>
-        <span class="mx-5">✦ BYSKATE.OS v95.9 // MAGICAL VAPORWAVE VISION-TO-LAUNCH STUDIO // SLOTS OPEN TODAY</span>
-        <span class="mx-5 text-cyanmagic">★ BRAND_MARK.EXE ($50) • LANDING_PAGE.HTML ($150) • MERCH_DROP.ZIP ($250) • FULL_SITE.ISO ($450)</span>
-        <span class="mx-5 text-lime">✦ NO WATERMARKS • CUSTOM CRAFT • SAME-DAY ENGINEERING</span>
+        <button
+          onclick="switchSpread(3)"
+          id="tab-3"
+          class="zine-tab flex-1 sm:flex-initial px-2 sm:px-4 py-2 sm:py-2.5 rounded-t-xl border-2 border-b-0 border-nightSkies font-mono text-[10px] sm:text-xs font-bold tracking-tight transition-all truncate bg-sunnyYellow text-nightSkies hover:-translate-y-0.5"
+          aria-selected="false"
+        >
+          <span class="text-risoPink">04.</span>PITCH
+        </button>
       </div>
-    </div>
-  </header>
 
-  <!-- MAIN DESKTOP WORKSPACE -->
-  <div class="relative z-10 mx-auto max-w-7xl px-3 pt-5 sm:px-6 sm:pt-8">
-    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Compact Email Quick-Copy Pill (Fits cleanly on same row) -->
+      <button
+        onclick="copyEmail()"
+        title="Copy hello@byskate.com"
+        class="shrink-0 mb-1 px-2.5 sm:px-3.5 py-1.5 rounded-full bg-risoPink text-white border-2 border-nightSkies font-mono text-[10px] sm:text-xs font-semibold flex items-center gap-1.5 hover:bg-risoBlue transition-colors shadow-[2px_2px_0px_#000181] active:translate-y-0.5"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        <span class="hidden md:inline">hello@byskate.com</span>
+        <span class="md:hidden">EMAIL</span>
+      </button>
+    </nav>
 
-      <!-- LEFT DESKTOP SHORTCUT ICONS RAIL (Inspired by left icon column in reference image) -->
-      <aside aria-label="Desktop Shortcuts" class="lg:col-span-2">
-        <div class="grid grid-cols-4 gap-2 sm:grid-cols-5 lg:grid-cols-1 lg:gap-4">
-          <!-- Shortcut 1: Menu / Spells -->
-          <a href="#offers" onclick="focusWindow('win-menu')" class="desktop-icon flex flex-col items-center gap-1.5 p-1.5 text-center">
-            <div class="flex h-12 w-12 items-center justify-center border-2 border-royal bg-pinkpop shadow-[3px_3px_0px_#000181]">
-              <svg class="h-7 w-7" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                <path fill="#000181" d="M2 2h12v12H2V2zm1 1v10h10V3H3z"/>
-                <path fill="#7CE8FF" d="M3 3h10v2H3V3z"/>
-                <path fill="#FFFFFF" d="M4 7h8v1H4V7zm0 2h6v1H4V9zm0 2h7v1H4v-1z"/>
-              </svg>
-            </div>
-            <span class="icon-label px-1.5 py-0.5 font-pixel text-[10px] font-bold leading-tight text-white drop-shadow-[1px_1px_0px_#000181]">
-              SPELLS.EXE
-            </span>
-          </a>
+    <!-- OPEN ZINE SPREAD CONTAINER -->
+    <main class="relative w-full paper-grain border-2 border-nightSkies rounded-2xl shadow-[0_18px_45px_rgba(0,0,0,0.55),6px_6px_0px_#FF3B9A] overflow-hidden">
 
-          <!-- Shortcut 2: Aesthetic & UX Translator -->
-          <a href="#aesthetic-lab" onclick="focusWindow('win-aesthetic')" class="desktop-icon flex flex-col items-center gap-1.5 p-1.5 text-center">
-            <div class="flex h-12 w-12 items-center justify-center border-2 border-royal bg-cyanmagic shadow-[3px_3px_0px_#000181]">
-              <svg class="h-7 w-7" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                <path fill="#000181" d="M7 1h2v2H7V1zm0 12h2v2H7v-2zM1 7h2v2H1V7zm12 0h2v2h-2V7zM4 4h2v2H4V4zm6 0h2v2h-2V4zM4 10h2v2H4v-2zm6 0h2v2h-2v-2z"/>
-                <path fill="#FF9CE3" d="M6 6h4v4H6V6z"/>
-              </svg>
-            </div>
-            <span class="icon-label px-1.5 py-0.5 font-pixel text-[10px] font-bold leading-tight text-white drop-shadow-[1px_1px_0px_#000181]">
-              AESTHETIC_LAB.SYS
-            </span>
-          </a>
+      <!-- Corner Registration Crop Marks -->
+      <div class="crop-mark top-2 left-2"></div>
+      <div class="crop-mark top-2 right-2"></div>
+      <div class="crop-mark bottom-2 left-2"></div>
+      <div class="crop-mark bottom-2 right-2"></div>
 
-          <!-- Shortcut 3: Playground Folder -->
-          <a href="#playground" onclick="focusWindow('win-playground')" class="desktop-icon flex flex-col items-center gap-1.5 p-1.5 text-center">
-            <div class="flex h-12 w-12 items-center justify-center border-2 border-royal bg-violet shadow-[3px_3px_0px_#000181]">
-              <svg class="h-7 w-7" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                <path fill="#000181" d="M1 3h6l1 2h7v9H1V3z"/>
-                <path fill="#FFD6F4" d="M2 4h4l1 2h7v7H2V4z"/>
-              </svg>
-            </div>
-            <span class="icon-label px-1.5 py-0.5 font-pixel text-[10px] font-bold leading-tight text-white drop-shadow-[1px_1px_0px_#000181]">
-              PLAYGROUND.DIR
-            </span>
-          </a>
-
-          <!-- Shortcut 4: Direct Order -->
-          <a href="#contact" onclick="focusWindow('win-order')" class="desktop-icon flex flex-col items-center gap-1.5 p-1.5 text-center">
-            <div class="flex h-12 w-12 items-center justify-center border-2 border-royal bg-lime shadow-[3px_3px_0px_#000181]">
-              <svg class="h-7 w-7" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                <path fill="#000181" d="M2 3h12v10H2V3z"/>
-                <path fill="#FFFFFF" d="M3 4h10v8H3V4z"/>
-                <path fill="#FF9CE3" d="M3 4h2v2H3V4zm8 0h2v2h-2V4zM5 6h2v2H5V6zm4 0h2v2H9V6zM7 8h2v2H7V8z"/>
-              </svg>
-            </div>
-            <span class="icon-label px-1.5 py-0.5 font-pixel text-[10px] font-bold leading-tight text-white drop-shadow-[1px_1px_0px_#000181]">
-              SUMMON_DM.MSG
-            </span>
-          </a>
-
-          <!-- Shortcut 5: Ko-fi Tip -->
-          <a href="https://ko-fi.com/byskate" target="_blank" rel="noopener noreferrer" class="desktop-icon flex flex-col items-center gap-1.5 p-1.5 text-center">
-            <div class="flex h-12 w-12 items-center justify-center border-2 border-royal bg-pinklight shadow-[3px_3px_0px_#000181]">
-              <svg class="h-7 w-7" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                <path fill="#000181" d="M3 4h8v7H3V4zm8 1h2v4h-2V5zM2 12h10v1H2v-1z"/>
-                <path fill="#FF9CE3" d="M4 5h6v5H4V5z"/>
-                <path fill="#FFFFFF" d="M6 6h2v2H6V6z"/>
-              </svg>
-            </div>
-            <span class="icon-label px-1.5 py-0.5 font-pixel text-[10px] font-bold leading-tight text-white drop-shadow-[1px_1px_0px_#000181]">
-              KO-FI_MANA.EXE
-            </span>
-          </a>
+      <!-- Top Riso Press Metadata Strip -->
+      <header class="w-full border-b-2 border-nightSkies bg-paperDark/80 px-4 sm:px-7 py-2 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-xs font-mono">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-risoPink border border-nightSkies"></span>
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-risoBlue border border-nightSkies"></span>
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-sunnyYellow border border-nightSkies"></span>
+          <span class="font-bold tracking-wider uppercase text-nightSkies">BYSKATE.COM // RISO EDITION</span>
         </div>
-      </aside>
 
-      <!-- MAIN WINDOW STACK AREA -->
-      <main id="top" class="space-y-10 sm:space-y-14 lg:col-span-10">
+        <div class="flex items-center gap-3">
+          <span id="spread-indicator" class="font-semibold text-risoBlue">SPREAD 01 / 04 — INDEX</span>
+          <!-- Live Print Proof Misregistration Toggle -->
+          <button
+            onclick="toggleMisregister()"
+            id="misregister-btn"
+            class="px-2 py-0.5 rounded-md border border-nightSkies bg-white hover:bg-powderLime text-[10px] font-mono font-bold transition-colors flex items-center gap-1"
+            title="Toggle Risograph Ink Plate Misregistration"
+          >
+            <span id="misregister-dot" class="w-2 h-2 rounded-full bg-gray-400"></span>
+            <span>INK SHIFT: <span id="misregister-label">OFF</span></span>
+          </button>
+        </div>
+      </header>
 
-        <!-- WINDOW 1: HERO / BYSKATE_MAGIC.EXE -->
-        <section id="win-hero" onclick="focusWindow('win-hero')" class="pixel-window window-focused">
-          <!-- Title Bar -->
-          <div class="pixel-titlebar flex items-center justify-between px-3 py-2">
-            <div class="flex items-center gap-2">
-              <span class="inline-block h-3.5 w-3.5 border-2 border-royal bg-cyanmagic"></span>
-              <span class="font-pixel text-xs font-bold tracking-tight text-royal sm:text-sm">BYSKATE.EXE — Magical Vision-to-Launch OS</span>
+      <!-- ===================================================================== -->
+      <!-- SPREAD 01: INDEX (COVER SPREAD & INTERACTIVE ROUTER)                  -->
+      <!-- ===================================================================== -->
+      <section id="spread-0" class="spread-view spread-animate grid grid-cols-1 lg:grid-cols-2">
+
+        <!-- LEFT PAGE: MASTHEAD, FLIP-PHONE SPACE HEROINE & BIO -->
+        <div class="p-5 sm:p-8 lg:p-10 book-gutter-left relative flex flex-col justify-between">
+          <!-- Issue Badge & Masthead -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-nightSkies text-powderLime font-mono text-[10px] sm:text-xs font-bold tracking-widest">
+                ISSUE NO. 04 // TEMPE, AZ
+              </span>
+              <span class="font-mono text-[11px] text-risoPink font-bold">ISSN 2026-SK8</span>
             </div>
-            <div class="flex items-center gap-1">
-              <button type="button" onclick="event.stopPropagation(); toggleMinimize('win-hero-body')" title="Minimize" class="win-ctrl">_</button>
-              <button type="button" onclick="event.stopPropagation(); openBookingModal('30-Min Landing Page ($150)')" title="Maximize Offer" class="win-ctrl">□</button>
-              <button type="button" onclick="event.stopPropagation(); showToast('BYSKATE.EXE cannot be closed — magic is active!')" title="Close" class="win-ctrl">✕</button>
-            </div>
-          </div>
 
-          <!-- Window Content -->
-          <div id="win-hero-body" class="p-4 sm:p-8">
-            <!-- Pastel Sunset / Vaporwave Banner Strip inside Window -->
-            <div class="pixel-inset mb-6 overflow-hidden bg-gradient-to-r from-[#FF9CE3] via-[#E8A0FF] to-[#7CE8FF] p-4 sm:p-6">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-3">
-                <span class="border-2 border-royal bg-white px-2.5 py-1 font-pixel text-[11px] font-bold uppercase text-royal shadow-[2px_2px_0px_#000181]">
-                  ✦ SKATE BYRNE // CYBER-ATELIER
-                </span>
-                <span class="border-2 border-royal bg-lime px-2.5 py-1 font-pixel text-[11px] font-bold uppercase text-royal shadow-[2px_2px_0px_#000181]">
-                  ● SLOTS OPEN TODAY
-                </span>
-              </div>
-
-              <h1 class="font-pixel text-2xl font-bold leading-snug tracking-tight text-royal sm:text-4xl lg:text-[40px]">
-                Tell me what you want people to <span class="inline-block border-2 border-royal bg-white px-2 py-0.5 text-cobalt shadow-[3px_3px_0px_#000181]">FEEL.</span> I’ll ship it today.
+            <div class="relative inline-block mb-4">
+              <h1 class="riso-title-overprint font-serif italic font-black text-5xl sm:text-6xl xl:text-7xl tracking-tight text-nightSkies leading-none">
+                BY SKATE
               </h1>
-
-              <p class="mt-4 max-w-2xl font-sans text-base font-semibold leading-relaxed text-royal sm:text-lg">
-                Intentional brand architecture and rapid front-end engineering for creators, streamers, and indie founders—translating your core vision and raw MVPs into cohesive brand identities, conversion-ready landing pages, and merch drops in hours, not weeks.
-              </p>
-
-              <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a href="#offers" onclick="openBookingModal('30-Min Landing Page ($150)')" class="pixel-btn inline-flex items-center justify-center gap-2 bg-royal px-5 py-3.5 font-pixel text-xs font-bold uppercase text-pinkpop sm:text-sm">
-                  <span>⚡ CAST SAME-DAY DROP</span>
-                </a>
-                <a href="#aesthetic-lab" class="pixel-btn inline-flex items-center justify-center gap-2 bg-cyanmagic px-5 py-3.5 font-pixel text-xs font-bold uppercase text-royal sm:text-sm">
-                  <span>✨ OPEN AESTHETIC &amp; UX TRANSLATOR</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- 3-Step Pixel Spell Process -->
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div class="border-2 border-royal bg-white p-3.5 shadow-[3px_3px_0px_#000181]">
-                <span class="inline-block border border-royal bg-pinkpop px-2 py-0.5 font-pixel text-[10px] font-bold">STEP 01</span>
-                <p class="mt-1.5 font-pixel text-xs font-bold text-royal">1-Question Essence Discovery</p>
-                <p class="mt-1 text-xs font-medium text-royal/85">Tell me what people should <em>feel</em> + share your handle or repo.</p>
-              </div>
-              <div class="border-2 border-royal bg-white p-3.5 shadow-[3px_3px_0px_#000181]">
-                <span class="inline-block border border-royal bg-cyanmagic px-2 py-0.5 font-pixel text-[10px] font-bold">STEP 02</span>
-                <p class="mt-1.5 font-pixel text-xs font-bold text-royal">Aesthetic &amp; UX Architecture</p>
-                <p class="mt-1 text-xs font-medium text-royal/85">I translate your intent into color systems, typography, custom UI, or merch.</p>
-              </div>
-              <div class="border-2 border-royal bg-white p-3.5 shadow-[3px_3px_0px_#000181]">
-                <span class="inline-block border border-royal bg-lime px-2 py-0.5 font-pixel text-[10px] font-bold">STEP 03</span>
-                <p class="mt-1.5 font-pixel text-xs font-bold text-royal">Engineered &amp; Shipped Same Day</p>
-                <p class="mt-1 text-xs font-medium text-royal/85">Production files, live responsive page, or Fourthwall shop ready today.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- WINDOW 2: MAGICAL VAPORWAVE OFFER MENU (4 OS PROGRAM WINDOWS) -->
-        <section id="offers" onclick="focusWindow('win-menu')" class="pixel-window">
-          <div class="pixel-titlebar-blue flex items-center justify-between px-3 py-2">
-            <div class="flex items-center gap-2">
-              <span class="inline-block h-3.5 w-3.5 border-2 border-white bg-pinkpop"></span>
-              <span class="font-pixel text-xs font-bold tracking-tight sm:text-sm">C:\BYSKATE\SAME_DAY_SPELLS\ — Menu</span>
-            </div>
-            <div class="flex items-center gap-1">
-              <button type="button" onclick="event.stopPropagation(); toggleMinimize('win-menu-body')" title="Minimize" class="win-ctrl">_</button>
-              <button type="button" onclick="event.stopPropagation(); showToast('All 4 same-day slots active!')" title="Maximize" class="win-ctrl">□</button>
-              <button type="button" onclick="event.stopPropagation(); toggleMinimize('win-menu-body')" title="Toggle" class="win-ctrl">✕</button>
-            </div>
-          </div>
-
-          <div id="win-menu-body" class="p-4 sm:p-6 space-y-5">
-            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b-2 border-dashed border-royal/40 pb-3">
-              <div>
-                <h2 class="font-pixel text-xl font-bold text-royal sm:text-2xl">
-                  ✦ Same-Day Vision-to-Launch Menu
-                </h2>
-                <p class="mt-1 font-sans text-xs font-semibold text-royal/80 sm:text-sm">
-                  Fixed rates. Hand-crafted systems. Click any spell window to copy your instant DM pitch.
-                </p>
-              </div>
-              <span class="self-start border-2 border-royal bg-white px-2.5 py-1 font-pixel text-[10px] font-bold uppercase text-cobalt shadow-[2px_2px_0px_#000181]">
-                4 PROGRAMS LOADED
+              <span class="washi-tape absolute -top-2 -right-5 px-2.5 py-0.5 rotate-6 font-pixel text-[10px] text-nightSkies border border-nightSkies/30">
+                STUDIO ZINE
               </span>
             </div>
 
-            <!-- 4 Nested Pixel Program Windows -->
-            <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-
-              <!-- OFFER 1: BRAND_MARK.exe ($50) -->
-              <article class="flex flex-col justify-between border-[2.5px] border-royal bg-white shadow-[5px_5px_0px_#000181]">
-                <div>
-                  <div class="flex items-center justify-between border-b-[2.5px] border-royal bg-lime px-3 py-1.5">
-                    <span class="font-pixel text-xs font-bold text-royal">BRAND_MARK.exe</span>
-                    <span class="border border-royal bg-royal px-2 py-0.5 font-pixel text-xs font-bold text-lime">$50</span>
-                  </div>
-                  <div class="p-4">
-                    <div class="flex items-center justify-between gap-2">
-                      <h3 class="font-pixel text-base font-bold text-royal sm:text-lg">10-Min Brand Mark</h3>
-                      <span class="border border-royal bg-pinklight px-2 py-0.5 font-mono text-[11px] font-bold text-royal">⏱ ~15 mins</span>
-                    </div>
-                    <p class="mt-2 text-sm font-medium text-royal/85">
-                      Custom primary logo mark, curated hex color system, and typography pairing tailored to your brand essence and audience.
-                    </p>
-                    <ul class="mt-3 space-y-1.5 border-t-2 border-dashed border-royal/25 pt-3 font-mono text-xs text-royal">
-                      <li>✦ Primary vector logo mark (SVG + crisp PNG)</li>
-                      <li>✦ Intentional color system &amp; hex tokens</li>
-                      <li>✦ Typography pairing + social avatar crop</li>
-                    </ul>
-                  </div>
-                </div>
-                <div class="p-4 pt-0">
-                  <button type="button" onclick="selectTierAndCopy('10-Min Brand Mark', '$50', '~15 Mins')" class="pixel-btn w-full bg-lime px-4 py-3 font-pixel text-xs font-bold uppercase text-royal">
-                    ▶ RUN BRAND_MARK.EXE ($50)
-                  </button>
-                </div>
-              </article>
-
-              <!-- OFFER 2: LANDING_PAGE.html ($150) -->
-              <article class="flex flex-col justify-between border-[2.5px] border-royal bg-white shadow-[5px_5px_0px_#000181]">
-                <div>
-                  <div class="flex items-center justify-between border-b-[2.5px] border-royal bg-cyanmagic px-3 py-1.5">
-                    <span class="font-pixel text-xs font-bold text-royal">LANDING_PAGE.html</span>
-                    <span class="border border-royal bg-royal px-2 py-0.5 font-pixel text-xs font-bold text-cyanmagic">$150</span>
-                  </div>
-                  <div class="p-4">
-                    <div class="flex items-center justify-between gap-2">
-                      <h3 class="font-pixel text-base font-bold text-royal sm:text-lg">30-Min Landing Page</h3>
-                      <span class="border border-royal bg-pinklight px-2 py-0.5 font-mono text-[11px] font-bold text-royal">⏱ ~30–45 mins</span>
-                    </div>
-                    <p class="mt-2 text-sm font-medium text-royal/85">
-                      Live, mobile-ready launch, waitlist, or bio-link page engineered from scratch to match your brand identity today.
-                    </p>
-                    <ul class="mt-3 space-y-1.5 border-t-2 border-dashed border-royal/25 pt-3 font-mono text-xs text-royal">
-                      <li>✦ Mobile-first responsive production page</li>
-                      <li>✦ Waitlist, CTA, or Ko-fi tip integration</li>
-                      <li>✦ Custom OS, zine, or editorial styling</li>
-                    </ul>
-                  </div>
-                </div>
-                <div class="p-4 pt-0">
-                  <button type="button" onclick="selectTierAndCopy('30-Min Landing Page', '$150', '~30–45 Mins')" class="pixel-btn w-full bg-cyanmagic px-4 py-3 font-pixel text-xs font-bold uppercase text-royal">
-                    ▶ OPEN LANDING_PAGE.HTML ($150)
-                  </button>
-                </div>
-              </article>
-
-              <!-- OFFER 3: MERCH_DROP.zip ($250) -->
-              <article class="flex flex-col justify-between border-[2.5px] border-royal bg-white shadow-[5px_5px_0px_#000181]">
-                <div>
-                  <div class="flex items-center justify-between border-b-[2.5px] border-royal bg-pinkpop px-3 py-1.5">
-                    <span class="font-pixel text-xs font-bold text-royal">MERCH_DROP.zip ★</span>
-                    <span class="border border-royal bg-royal px-2 py-0.5 font-pixel text-xs font-bold text-pinkpop">$250</span>
-                  </div>
-                  <div class="p-4">
-                    <div class="flex items-center justify-between gap-2">
-                      <h3 class="font-pixel text-base font-bold text-royal sm:text-lg">Fourthwall Merch Line</h3>
-                      <span class="border border-royal bg-lime px-2 py-0.5 font-mono text-[11px] font-bold text-royal">⏱ ~1–2 hours</span>
-                    </div>
-                    <p class="mt-2 text-sm font-medium text-royal/85">
-                      Cohesive 4–6 piece merch capsule (custom graphics, product mockups, and ready-to-publish Fourthwall storefront—zero inventory or upfront cost).
-                    </p>
-                    <ul class="mt-3 space-y-1.5 border-t-2 border-dashed border-royal/25 pt-3 font-mono text-xs text-royal">
-                      <li>✦ 4–6 coordinated apparel &amp; sticker graphics</li>
-                      <li>✦ Full Fourthwall shop config &amp; mockups</li>
-                      <li>✦ Print-on-demand—zero upfront inventory</li>
-                    </ul>
-                  </div>
-                </div>
-                <div class="p-4 pt-0">
-                  <button type="button" onclick="selectTierAndCopy('Fourthwall Merch Line', '$250', '~1–2 Hours')" class="pixel-btn w-full bg-pinkpop px-4 py-3 font-pixel text-xs font-bold uppercase text-royal">
-                    ▶ EXTRACT MERCH_DROP.ZIP ($250)
-                  </button>
-                </div>
-              </article>
-
-              <!-- OFFER 4: FULL_SITE.iso ($450) -->
-              <article class="flex flex-col justify-between border-[2.5px] border-royal bg-white shadow-[5px_5px_0px_#000181]">
-                <div>
-                  <div class="flex items-center justify-between border-b-[2.5px] border-royal bg-lavender px-3 py-1.5">
-                    <span class="font-pixel text-xs font-bold text-white">FULL_SITE.iso</span>
-                    <span class="border border-royal bg-royal px-2 py-0.5 font-pixel text-xs font-bold text-lime">$450</span>
-                  </div>
-                  <div class="p-4">
-                    <div class="flex items-center justify-between gap-2">
-                      <h3 class="font-pixel text-base font-bold text-royal sm:text-lg">3-Hour Full Site + Brand</h3>
-                      <span class="border border-royal bg-pinklight px-2 py-0.5 font-mono text-[11px] font-bold text-royal">⏱ ~3 hours</span>
-                    </div>
-                    <p class="mt-2 text-sm font-medium text-royal/85">
-                      Complete multi-section site, interactive portfolio, or brand world designed, coded, and shipped in one afternoon.
-                    </p>
-                    <ul class="mt-3 space-y-1.5 border-t-2 border-dashed border-royal/25 pt-3 font-mono text-xs text-royal">
-                      <li>✦ Complete visual identity + multi-section architecture</li>
-                      <li>✦ Custom interactive UI, social cards &amp; responsive layout</li>
-                      <li>✦ Shipped live in one focused afternoon sprint</li>
-                    </ul>
-                  </div>
-                </div>
-                <div class="p-4 pt-0">
-                  <button type="button" onclick="selectTierAndCopy('3-Hour Full Site + Brand', '$450', '~3 Hours')" class="pixel-btn w-full bg-royal px-4 py-3 font-pixel text-xs font-bold uppercase text-pinkpop">
-                    ▶ MOUNT FULL_SITE.ISO ($450)
-                  </button>
-                </div>
-              </article>
-
-            </div>
-          </div>
-        </section>
-
-        <!-- WINDOW 3: MAGICAL AESTHETIC & UX TRANSLATOR (WEATHER.exe / ocean.mpeg STYLE) -->
-        <section id="aesthetic-lab" onclick="focusWindow('win-aesthetic')" class="pixel-window">
-          <div class="pixel-titlebar flex items-center justify-between px-3 py-2">
-            <div class="flex items-center gap-2">
-              <span class="inline-block h-3.5 w-3.5 border-2 border-royal bg-pinkpop"></span>
-              <span class="font-pixel text-xs font-bold tracking-tight text-royal sm:text-sm">AESTHETIC_TRANSLATOR.exe — "What Do You Want People to Feel?"</span>
-            </div>
-            <div class="flex items-center gap-1">
-              <button type="button" onclick="event.stopPropagation(); toggleMinimize('win-aesthetic-body')" title="Minimize" class="win-ctrl">_</button>
-              <button type="button" onclick="event.stopPropagation(); copyGeneratedPitch()" title="Copy Pitch" class="win-ctrl">□</button>
-              <button type="button" onclick="event.stopPropagation(); toggleMinimize('win-aesthetic-body')" title="Toggle" class="win-ctrl">✕</button>
-            </div>
-          </div>
-
-          <div id="win-aesthetic-body" class="p-4 sm:p-6">
-            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <!-- Input Controls -->
-              <div class="space-y-4 lg:col-span-6">
-                <div>
-                  <span class="block font-pixel text-xs font-bold uppercase text-royal mb-2">
-                    1. Select an Aesthetic Direction:
-                  </span>
-                  <div id="mood-chips" class="flex flex-wrap gap-2">
-                    <button type="button" data-mood="vapor" class="mood-chip pixel-btn bg-pinkpop px-3 py-2 font-pixel text-[11px] font-bold text-royal">
-                      🌙 Magical Vaporwave
-                    </button>
-                    <button type="button" data-mood="y2k" class="mood-chip pixel-btn bg-white px-3 py-2 font-pixel text-[11px] font-bold text-royal">
-                      ✦ Y2K Zine Pop
-                    </button>
-                    <button type="button" data-mood="cozy" class="mood-chip pixel-btn bg-white px-3 py-2 font-pixel text-[11px] font-bold text-royal">
-                      ☁️ Pastel Cloud Haven
-                    </button>
-                    <button type="button" data-mood="cyber" class="mood-chip pixel-btn bg-white px-3 py-2 font-pixel text-[11px] font-bold text-royal">
-                      💠 Cobalt Cyber-Pro
-                    </button>
-                    <button type="button" data-mood="arcade" class="mood-chip pixel-btn bg-white px-3 py-2 font-pixel text-[11px] font-bold text-royal">
-                      🕹️ Chaotic Arcade
-                    </button>
-                  </div>
-                </div>
-
-                <div>
-                  <label for="custom-feeling" class="block font-pixel text-xs font-bold uppercase text-royal mb-1.5">
-                    2. Or Type Your Exact Emotional Brief / Aesthetic:
-                  </label>
-                  <input
-                    id="custom-feeling"
-                    type="text"
-                    placeholder="e.g., 'Like a 4:20 AM pastel sunset over a neon pixel ocean'"
-                    class="pixel-inset w-full bg-white px-3.5 py-2.5 font-sans text-sm font-medium text-royal placeholder:text-royal/45 focus:bg-cyanmagic/20 focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label for="project-handle" class="block font-pixel text-xs font-bold uppercase text-royal mb-1.5">
-                    3. Your Handle or Project URL (optional):
-                  </label>
-                  <input
-                    id="project-handle"
-                    type="text"
-                    placeholder="@yourhandle or link"
-                    class="pixel-inset w-full bg-white px-3.5 py-2.5 font-mono text-xs font-semibold text-royal placeholder:text-royal/45 focus:bg-pinkpop/20 focus:outline-none"
-                  />
-                </div>
+            <!-- Retro Y2K Flip-Phone / Gadget Frame Housing Riso-Halftone Space Heroine -->
+            <div class="my-4 p-3 sm:p-4 rounded-2xl border-2 border-nightSkies bg-gradient-to-br from-risoViolet/45 via-paper to-risoPink/25 riso-card-shift relative">
+              <!-- Decorative Sparkle Stickers -->
+              <div class="absolute -top-3 -left-2 px-2 py-0.5 rounded-full bg-sunnyYellow border-2 border-nightSkies font-pixel text-[10px] text-nightSkies -rotate-6 shadow-[2px_2px_0px_#000181]">
+                ★ SPACE HEROINE
+              </div>
+              <div class="absolute -bottom-2.5 right-3 px-2.5 py-0.5 rounded-full bg-powderLime border-2 border-nightSkies font-mono text-[10px] font-bold text-nightSkies rotate-2">
+                DETERMINISTIC + TACTILE
               </div>
 
-              <!-- Live Output Screen (ocean.mpeg style) -->
-              <div class="lg:col-span-6">
-                <div class="pixel-inset flex h-full flex-col justify-between bg-gradient-to-b from-[#FFD6F4] via-[#FFA8E8] to-[#7CE8FF] p-4">
-                  <div class="space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-royal pb-2">
-                      <span class="font-pixel text-[11px] font-bold text-royal">▶ ESSENCE_SYSTEM.MPEG</span>
-                      <span id="preview-tier-badge" class="border border-royal bg-royal px-2.5 py-0.5 font-pixel text-[10px] font-bold text-lime">
-                        30-Min Landing Page ($150)
-                      </span>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                <!-- Stylized Y2K Flip Phone SVG Gadget -->
+                <div class="sm:col-span-5 flex justify-center">
+                  <div class="w-40 sm:w-full max-w-[175px] rounded-[26px] border-2 border-nightSkies bg-gradient-to-b from-[#FF77BC] via-[#FF3B9A] to-[#D91E7A] p-2.5 shadow-[4px_4px_0px_#000181] relative">
+                    <!-- Flip Hinge -->
+                    <div class="w-16 h-2 mx-auto mb-2 rounded-full bg-white/70 border border-nightSkies"></div>
+                    <!-- Inner Riso Screen -->
+                    <div class="rounded-2xl border-2 border-nightSkies bg-[#131438] p-2 relative overflow-hidden">
+                      <!-- Screen Status Bar -->
+                      <div class="flex items-center justify-between text-[8px] font-pixel text-powderLime mb-1">
+                        <span>♥ 5G</span>
+                        <span>SK8-OS</span>
+                        <span>100%</span>
+                      </div>
+                      <!-- Custom Vector Riso-Halftone Space Heroine Portrait -->
+                      <svg viewBox="0 0 160 150" class="w-full h-auto rounded-lg bg-[#FFE4F2] border border-nightSkies/40">
+                        <defs>
+                          <pattern id="risoDots" x="0" y="0" width="5" height="5" patternUnits="userSpaceOnUse">
+                            <circle cx="2" cy="2" r="1.15" fill="#FF3B9A" fill-opacity="0.45"/>
+                          </pattern>
+                          <pattern id="blueScan" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+                            <line x1="0" y1="0" x2="4" y2="0" stroke="#006EE9" stroke-width="1" stroke-opacity="0.28"/>
+                          </pattern>
+                        </defs>
+                        <!-- Halftone Background -->
+                        <rect width="160" height="150" fill="#FAF6EE"/>
+                        <rect width="160" height="150" fill="url(#risoDots)"/>
+                        <!-- Orbit Rings -->
+                        <ellipse cx="80" cy="78" rx="68" ry="24" transform="rotate(-16 80 78)" fill="none" stroke="#006EE9" stroke-width="2" stroke-dasharray="4 3"/>
+                        <!-- Y2K Starbursts -->
+                        <polygon points="24,22 27,30 35,33 27,36 24,44 21,36 13,33 21,30" fill="#FFE853" stroke="#000181" stroke-width="1.3"/>
+                        <polygon points="134,26 136,32 142,34 136,36 134,42 132,36 126,34 132,32" fill="#D0FFA4" stroke="#000181" stroke-width="1.3"/>
+                        <!-- Space Helmet / Hair Silhouette -->
+                        <circle cx="80" cy="76" r="42" fill="#000181"/>
+                        <path d="M42 84 C36 116, 46 138, 56 144 L104 144 C114 138, 124 116, 118 84 Z" fill="#006EE9"/>
+                        <!-- Face Duotone -->
+                        <ellipse cx="80" cy="79" rx="26" ry="30" fill="#FAF6EE" stroke="#000181" stroke-width="2"/>
+                        <!-- Bangs -->
+                        <path d="M53 72 Q66 52 80 68 Q94 52 107 72 Q98 44 80 44 Q62 44 53 72 Z" fill="#000181"/>
+                        <!-- Cyber Visor Glasses -->
+                        <rect x="57" y="72" width="46" height="13" rx="6" fill="#FF3B9A" fill-opacity="0.85" stroke="#000181" stroke-width="1.8"/>
+                        <line x1="63" y1="76" x2="74" y2="76" stroke="#FAF6EE" stroke-width="1.8" stroke-linecap="round"/>
+                        <line x1="87" y1="76" x2="97" y2="76" stroke="#FAF6EE" stroke-width="1.8" stroke-linecap="round"/>
+                        <!-- Cheek Halftone & Smile -->
+                        <circle cx="64" cy="90" r="3.5" fill="#FF3B9A" fill-opacity="0.6"/>
+                        <circle cx="96" cy="90" r="3.5" fill="#FF3B9A" fill-opacity="0.6"/>
+                        <path d="M75 94 Q80 99 85 94" fill="none" stroke="#000181" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Collar / Jacket -->
+                        <path d="M52 145 L62 114 L80 123 L98 114 L108 145 Z" fill="#D0FFA4" stroke="#000181" stroke-width="2"/>
+                        <rect width="160" height="150" fill="url(#blueScan)"/>
+                      </svg>
+                      <div class="mt-1.5 flex items-center justify-between font-pixel text-[8px] text-white">
+                        <span>MENU</span>
+                        <span class="text-sunnyYellow">♥ CALL</span>
+                        <span>WEB</span>
+                      </div>
                     </div>
-
-                    <div>
-                      <h3 id="preview-title" class="font-pixel text-base font-bold text-royal sm:text-lg">
-                        Magical Vaporwave // 4:20 AM Sky
-                      </h3>
-                      <p id="preview-desc" class="mt-1 text-xs font-semibold leading-relaxed text-royal/90">
-                        Electric cerulean skies, pastel pink clouds, stepped pixel windows, and dreamy twilight gradients that turn clicks into instant nostalgia.
-                      </p>
-                    </div>
-
-                    <!-- Live Palette Swatches -->
-                    <div>
-                      <span class="block font-pixel text-[10px] font-bold uppercase text-royal mb-1">Synthesized Palette:</span>
-                      <div id="preview-swatches" class="grid grid-cols-4 gap-2"></div>
-                    </div>
-
-                    <!-- Generated DM Pitch -->
-                    <div>
-                      <span class="block font-pixel text-[10px] font-bold uppercase text-royal mb-1">Ready-to-Send DM Brief:</span>
-                      <textarea
-                        id="generated-pitch"
-                        rows="4"
-                        readonly
-                        class="pixel-inset w-full bg-white p-2.5 font-mono text-xs leading-relaxed text-royal focus:outline-none"
-                      ></textarea>
+                    <!-- Tactile Keypad Buttons -->
+                    <div class="mt-2 grid grid-cols-3 gap-1 px-1">
+                      <div class="h-2.5 rounded-full bg-white border border-nightSkies"></div>
+                      <div class="h-2.5 rounded-full bg-sunnyYellow border border-nightSkies"></div>
+                      <div class="h-2.5 rounded-full bg-white border border-nightSkies"></div>
                     </div>
                   </div>
-
-                  <button type="button" onclick="copyGeneratedPitch()" class="pixel-btn mt-4 w-full bg-lime px-4 py-3 font-pixel text-xs font-bold uppercase text-royal">
-                    📋 COPY PROJECT BRIEF FOR SKATE
-                  </button>
                 </div>
-              </div>
-            </div>
-          </div>
-        </section>
 
-        <!-- WINDOW 4: PLAYGROUND.DIR (PROOF OF WORK SHOWCASE) -->
-        <section id="playground" onclick="focusWindow('win-playground')" class="pixel-window">
-          <div class="pixel-titlebar-blue flex items-center justify-between px-3 py-2">
-            <div class="flex items-center gap-2">
-              <span class="inline-block h-3.5 w-3.5 border-2 border-white bg-cyanmagic"></span>
-              <span class="font-pixel text-xs font-bold tracking-tight sm:text-sm">C:\BYSKATE\PLAYGROUND.DIR — Live Builds</span>
-            </div>
-            <div class="flex items-center gap-1">
-              <button type="button" onclick="event.stopPropagation(); toggleMinimize('win-playground-body')" title="Minimize" class="win-ctrl">_</button>
-              <button type="button" onclick="event.stopPropagation(); showToast('3 live builds verified!')" title="Maximize" class="win-ctrl">□</button>
-              <button type="button" onclick="event.stopPropagation(); toggleMinimize('win-playground-body')" title="Toggle" class="win-ctrl">✕</button>
-            </div>
-          </div>
-
-          <div id="win-playground-body" class="p-4 sm:p-6">
-            <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
-              <!-- GitHubby -->
-              <article class="flex flex-col justify-between border-[2.5px] border-royal bg-white p-4 shadow-[4px_4px_0px_#000181]">
-                <div>
-                  <div class="flex items-center justify-between">
-                    <span class="border border-royal bg-violet px-2 py-0.5 font-pixel text-[10px] font-bold text-royal">Y2K ZINE UI</span>
-                    <span class="font-mono text-[11px] font-bold text-cobalt">GITHUB API</span>
+                <!-- Editorial Bio Copy -->
+                <div class="sm:col-span-7 flex flex-col justify-center">
+                  <div class="inline-block self-start px-2 py-0.5 mb-2 bg-risoPink text-white font-mono text-[10px] font-bold uppercase tracking-wider rounded">
+                    EDITOR'S NOTE // WHO IS SKATE?
                   </div>
-                  <h3 class="mt-3 font-pixel text-lg font-bold text-royal">GitHubby</h3>
-                  <p class="mt-2 text-xs font-medium leading-relaxed text-royal/85">
-                    Y2K zine-styled plain-English wrapper around the GitHub REST API for repository browsing, file uploads, pull-request proposals, merges, and non-destructive rollbacks.
+                  <p class="text-sm sm:text-base font-medium leading-relaxed text-nightSkies mb-3">
+                    <strong class="font-bold underline decoration-risoPink decoration-2">Skate Byrne</strong> — Independent full-stack developer, parametric fashion CAD creator, and Y2K interface designer based in <span class="bg-powderLime px-1 rounded font-semibold">Tempe, AZ</span>.
                   </p>
-                </div>
-                <button type="button" onclick="openBookingModal('Custom Plain-English UI / GitHubby Style')" class="pixel-btn mt-4 w-full bg-pinkpop px-3 py-2.5 font-pixel text-[11px] font-bold uppercase text-royal">
-                  ✨ Request Similar UI
-                </button>
-              </article>
-
-              <!-- Linux Cake -->
-              <article class="flex flex-col justify-between border-[2.5px] border-royal bg-white p-4 shadow-[4px_4px_0px_#000181]">
-                <div>
-                  <div class="flex items-center justify-between">
-                    <span class="border border-royal bg-lime px-2 py-0.5 font-pixel text-[10px] font-bold text-royal">CLI GAME</span>
-                    <span class="font-mono text-[11px] font-bold text-cobalt">BROWSER</span>
-                  </div>
-                  <h3 class="mt-3 font-pixel text-lg font-bold text-royal">Linux Cake</h3>
-                  <p class="mt-2 text-xs font-medium leading-relaxed text-royal/85">
-                    Interactive browser-based Linux CLI tutorial styled after the iconic food-fight scene in <em>Hook</em>—teaching real terminal commands through playful chaos.
+                  <p class="text-xs sm:text-sm leading-relaxed text-nightSkies/90 mb-4">
+                    Building deterministic sewing software, decentralized creator tools, and tactile web experiences that reject sterile minimalism.
                   </p>
-                </div>
-                <a href="https://lumpyspaceprogrammer.github.io/linux-cake/" target="_blank" rel="noopener noreferrer" class="pixel-btn mt-4 block w-full bg-lime px-3 py-2.5 text-center font-pixel text-[11px] font-bold uppercase text-royal">
-                  ▶ PLAY LINUX CAKE ↗
-                </a>
-              </article>
 
-              <!-- PrintYourFit -->
-              <article class="flex flex-col justify-between border-[2.5px] border-royal bg-white p-4 shadow-[4px_4px_0px_#000181]">
-                <div>
-                  <div class="flex items-center justify-between">
-                    <span class="border border-royal bg-cyanmagic px-2 py-0.5 font-pixel text-[10px] font-bold text-royal">3D CAD ENGINE</span>
-                    <span class="font-mono text-[11px] font-bold text-cobalt">PARAMETRIC</span>
+                  <!-- Direct Quick Links -->
+                  <div class="flex flex-wrap gap-2">
+                    <button
+                      onclick="copyEmail()"
+                      class="px-2.5 py-1.5 rounded-lg bg-nightSkies text-white hover:bg-risoBlue font-mono text-[11px] font-semibold transition-colors flex items-center gap-1.5"
+                    >
+                      <span>✉ hello@byskate.com</span>
+                    </button>
+                    <a
+                      href="https://github.com/lumpyspaceprogrammer"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-2.5 py-1.5 rounded-lg bg-white border-2 border-nightSkies text-nightSkies hover:bg-powderLime font-mono text-[11px] font-bold transition-colors"
+                    >
+                      ↗ GITHUB
+                    </a>
+                    <a
+                      href="https://ko-fi.com/byskate"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-2.5 py-1.5 rounded-lg bg-sunnyYellow border-2 border-nightSkies text-nightSkies hover:bg-risoPink hover:text-white font-mono text-[11px] font-bold transition-colors"
+                    >
+                      ♥ KO-FI
+                    </a>
                   </div>
-                  <h3 class="mt-3 font-pixel text-lg font-bold text-royal">PrintYourFit</h3>
-                  <p class="mt-2 text-xs font-medium leading-relaxed text-royal/85">
-                    3D garment customization &amp; parametric CAD engine generating home-printable sewing patterns from user measurements—bridging geometry and bespoke fashion.
-                  </p>
-                </div>
-                <a href="https://www.printyourfit.com" target="_blank" rel="noopener noreferrer" class="pixel-btn mt-4 block w-full bg-cyanmagic px-3 py-2.5 text-center font-pixel text-[11px] font-bold uppercase text-royal">
-                  ▶ LAUNCH PRINTYOURFIT ↗
-                </a>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <!-- WINDOW 5: SUMMON_DM.MSG (DIRECT BOOKING & KO-FI TIP WINDOW) -->
-        <section id="contact" onclick="focusWindow('win-order')" class="pixel-window">
-          <div class="pixel-titlebar flex items-center justify-between px-3 py-2">
-            <div class="flex items-center gap-2">
-              <span class="inline-block h-3.5 w-3.5 border-2 border-royal bg-lime"></span>
-              <span class="font-pixel text-xs font-bold tracking-tight text-royal sm:text-sm">SUMMON_DM.MSG — Lock In Today's Slot</span>
-            </div>
-            <div class="flex items-center gap-1">
-              <button type="button" onclick="event.stopPropagation(); toggleMinimize('win-order-body')" title="Minimize" class="win-ctrl">_</button>
-              <button type="button" onclick="event.stopPropagation(); copyQuickBrief()" title="Copy Brief" class="win-ctrl">□</button>
-              <button type="button" onclick="event.stopPropagation(); toggleMinimize('win-order-body')" title="Toggle" class="win-ctrl">✕</button>
-            </div>
-          </div>
-
-          <div id="win-order-body" class="p-4 sm:p-6 space-y-6">
-            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
-              <div class="space-y-3 lg:col-span-5">
-                <span class="inline-block border-2 border-royal bg-royal px-2.5 py-1 font-pixel text-[10px] font-bold uppercase text-pinkpop">
-                  DIRECT TELEPORT
-                </span>
-                <h2 class="font-pixel text-xl font-bold text-royal sm:text-2xl">
-                  Ready to cast your brand today?
-                </h2>
-                <p class="text-xs font-semibold leading-relaxed text-royal/85 sm:text-sm">
-                  Generate your 1-click order brief and paste it into a DM to Skate—or jump straight to Ko-fi to support &amp; commission.
-                </p>
-                <div class="flex flex-wrap gap-2 pt-1">
-                  <a href="https://ko-fi.com/byskate" target="_blank" rel="noopener noreferrer" class="pixel-btn bg-lime px-3.5 py-2.5 font-pixel text-xs font-bold uppercase text-royal">
-                    ☕ KO-FI.COM/BYSKATE ↗
-                  </a>
-                  <button type="button" onclick="copyText('byskate.com', 'Copied domain: byskate.com')" class="pixel-btn bg-white px-3.5 py-2.5 font-pixel text-xs font-bold uppercase text-royal">
-                    📋 COPY DOMAIN
-                  </button>
-                </div>
-              </div>
-
-              <div class="lg:col-span-7">
-                <div class="pixel-inset bg-white p-4 space-y-3">
-                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div>
-                      <label for="brief-tier" class="block font-pixel text-[10px] font-bold uppercase text-royal mb-1">1. Choose Spell Tier:</label>
-                      <select id="brief-tier" class="pixel-inset w-full bg-pinklight px-3 py-2 font-mono text-xs font-bold text-royal focus:outline-none">
-                        <option value="10-Min Brand Mark ($50)">BRAND_MARK.exe — $50</option>
-                        <option value="30-Min Landing Page ($150)" selected>LANDING_PAGE.html — $150</option>
-                        <option value="Fourthwall Merch Line ($250)">MERCH_DROP.zip — $250</option>
-                        <option value="3-Hour Full Site + Brand ($450)">FULL_SITE.iso — $450</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label for="brief-link" class="block font-pixel text-[10px] font-bold uppercase text-royal mb-1">2. Handle / Project Link:</label>
-                      <input id="brief-link" type="text" placeholder="@handle or https://..." class="pixel-inset w-full bg-pinklight px-3 py-2 font-mono text-xs text-royal focus:outline-none" />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label for="brief-essence" class="block font-pixel text-[10px] font-bold uppercase text-royal mb-1">3. What do you want people to FEEL?</label>
-                    <input id="brief-essence" type="text" placeholder="e.g., Nostalgic, magical, bold, trustworthy..." class="pixel-inset w-full bg-pinklight px-3 py-2 text-xs font-medium text-royal focus:outline-none" />
-                  </div>
-
-                  <button type="button" onclick="copyQuickBrief()" class="pixel-btn w-full bg-royal px-4 py-3 font-pixel text-xs font-bold uppercase text-pinkpop">
-                    📋 COPY ORDER BRIEF &amp; SUMMON SKATE
-                  </button>
                 </div>
               </div>
             </div>
-
-            <!-- Visible Ko-fi Creator Tip Banner -->
-            <div class="border-[2.5px] border-royal bg-gradient-to-r from-[#FF9CE3] via-[#FFD6F4] to-[#7CE8FF] p-4 shadow-[4px_4px_0px_#000181]">
-              <div class="flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
-                <p class="font-pixel text-xs font-bold leading-snug text-royal sm:text-sm">
-                  <a href="https://ko-fi.com/byskate" target="_blank" rel="noopener noreferrer" class="underline decoration-royal decoration-2 underline-offset-4 hover:text-cobalt">
-                    LIKE THIS? TIPPING THE CREATOR HELPS HER MAINTAIN AND MAKE MORE (ko-fi.com/byskate)
-                  </a>
-                </p>
-                <a href="https://ko-fi.com/byskate" target="_blank" rel="noopener noreferrer" class="pixel-btn shrink-0 bg-lime px-4 py-2.5 font-pixel text-xs font-bold uppercase text-royal">
-                  ✦ TIP ON KO-FI ↗
-                </a>
-              </div>
-            </div>
           </div>
-        </section>
 
-      </main>
-    </div>
-  </div>
-
-  <!-- START MENU POPUP DRAWER (Toggled by Bottom-Left Win95 Start Button) -->
-  <div id="start-menu" role="menu" aria-label="Start Menu" class="fixed bottom-12 left-2 z-50 hidden w-72 border-[3px] border-royal bg-pinklight shadow-[6px_6px_0px_#000181]">
-    <div class="flex">
-      <!-- Vertical Vaporwave Sidebar Strip -->
-      <div class="flex w-9 items-end justify-center bg-gradient-to-t from-royal via-lavender to-pinkpop py-3">
-        <span class="-rotate-90 whitespace-nowrap font-pixel text-xs font-bold tracking-widest text-white">
-          BYSKATE.OS
-        </span>
-      </div>
-      <!-- Menu Items -->
-      <div class="flex-1 divide-y-2 divide-royal/20 p-1.5 font-pixel text-xs font-bold text-royal">
-        <a href="#offers" onclick="closeStartMenu(); focusWindow('win-menu')" class="flex items-center gap-2.5 px-3 py-2.5 hover:bg-royal hover:text-pinkpop">
-          <span>⚡</span>
-          <span>Same-Day Spells ($50–$450)</span>
-        </a>
-        <a href="#aesthetic-lab" onclick="closeStartMenu(); focusWindow('win-aesthetic')" class="flex items-center gap-2.5 px-3 py-2.5 hover:bg-royal hover:text-cyanmagic">
-          <span>🌙</span>
-          <span>Aesthetic Translator.exe</span>
-        </a>
-        <a href="#playground" onclick="closeStartMenu(); focusWindow('win-playground')" class="flex items-center gap-2.5 px-3 py-2.5 hover:bg-royal hover:text-lime">
-          <span>📁</span>
-          <span>Playground.dir</span>
-        </a>
-        <a href="#contact" onclick="closeStartMenu(); focusWindow('win-order')" class="flex items-center gap-2.5 px-3 py-2.5 hover:bg-royal hover:text-pinkpop">
-          <span>💌</span>
-          <span>Summon DM Brief</span>
-        </a>
-        <a href="https://ko-fi.com/byskate" target="_blank" rel="noopener noreferrer" onclick="closeStartMenu()" class="flex items-center gap-2.5 bg-lime/70 px-3 py-2.5 hover:bg-royal hover:text-lime">
-          <span>☕</span>
-          <span>Tip Creator (Ko-fi) ↗</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- BOTTOM WINDOWS 95 MAGICAL VAPORWAVE TASKBAR (Inspired by reference image bottom bar) -->
-  <footer class="fixed bottom-0 left-0 right-0 z-40 border-t-[3px] border-royal bg-gradient-to-r from-[#E8A0FF] via-[#FFA8E8] to-[#7CE8FF] px-2 py-1.5">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-2">
-      <!-- Start Button + Open Window Tabs -->
-      <div class="flex items-center gap-1.5 overflow-x-auto">
-        <button type="button" id="start-btn" onclick="toggleStartMenu()" aria-expanded="false" aria-controls="start-menu" class="pixel-btn flex shrink-0 items-center gap-1.5 bg-pinkpop px-3 py-1 font-pixel text-xs font-bold text-royal">
-          <span class="inline-block h-3 w-3 border border-royal bg-cyanmagic"></span>
-          <span>Start</span>
-        </button>
-
-        <a href="#win-hero" onclick="focusWindow('win-hero')" data-tab="win-hero" class="taskbar-tab active hidden sm:inline-flex shrink-0 items-center gap-1.5 bg-pinklight px-2.5 py-1 font-pixel text-[11px] font-bold text-royal">
-          <span>BYSKATE.EXE</span>
-        </a>
-        <a href="#offers" onclick="focusWindow('win-menu')" data-tab="win-menu" class="taskbar-tab shrink-0 items-center gap-1.5 bg-pinklight px-2.5 py-1 font-pixel text-[11px] font-bold text-royal">
-          <span>SPELLS.MENU</span>
-        </a>
-        <a href="#aesthetic-lab" onclick="focusWindow('win-aesthetic')" data-tab="win-aesthetic" class="taskbar-tab hidden md:inline-flex shrink-0 items-center gap-1.5 bg-pinklight px-2.5 py-1 font-pixel text-[11px] font-bold text-royal">
-          <span>AESTHETIC_LAB.SYS</span>
-        </a>
-        <a href="#playground" onclick="focusWindow('win-playground')" data-tab="win-playground" class="taskbar-tab hidden lg:inline-flex shrink-0 items-center gap-1.5 bg-pinklight px-2.5 py-1 font-pixel text-[11px] font-bold text-royal">
-          <span>PLAYGROUND.DIR</span>
-        </a>
-      </div>
-
-      <!-- System Tray + Sparkle Toggle + Live Clock -->
-      <div class="pixel-inset flex shrink-0 items-center gap-2 bg-pinklight px-2.5 py-1 font-pixel text-[11px] font-bold text-royal">
-        <button type="button" id="sparkle-toggle" onclick="toggleSparkles()" title="Toggle Cursor Sparkles" class="cursor-pointer text-cobalt hover:text-royal">
-          ✦
-        </button>
-        <a href="https://ko-fi.com/byskate" target="_blank" rel="noopener noreferrer" title="Support on Ko-fi" class="hidden sm:inline text-royal hover:text-cobalt">
-          KO-FI
-        </a>
-        <span id="os-clock" class="tabular-nums">4:20 PM</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- INTERACTIVE BOOKING PITCH MODAL -->
-  <div id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-royal/65 p-4 backdrop-blur-xs">
-    <div class="pixel-window window-focused w-full max-w-lg">
-      <div class="pixel-titlebar flex items-center justify-between px-3 py-2">
-        <span id="modal-title" class="font-pixel text-xs font-bold text-royal">CAST_DROP.EXE — Pitch Ready</span>
-        <button type="button" onclick="closeBookingModal()" aria-label="Close modal" class="win-ctrl">✕</button>
-      </div>
-
-      <div class="p-5 space-y-3">
-        <p class="text-xs font-semibold text-royal">
-          Your spell brief is copied and ready below. Paste it into a DM to Skate on X, Discord, Ko-fi, or email to lock in today's slot!
-        </p>
-
-        <textarea
-          id="modal-pitch-text"
-          rows="5"
-          class="pixel-inset w-full bg-white p-3 font-mono text-xs leading-relaxed text-royal focus:outline-none"
-        ></textarea>
-
-        <div class="flex flex-col gap-2.5 pt-1 sm:flex-row">
-          <button type="button" onclick="copyModalPitch()" class="pixel-btn flex-1 bg-lime px-4 py-3 font-pixel text-xs font-bold uppercase text-royal">
-            📋 COPY PITCH AGAIN
-          </button>
-          <a href="https://ko-fi.com/byskate" target="_blank" rel="noopener noreferrer" class="pixel-btn flex-1 bg-pinkpop px-4 py-3 text-center font-pixel text-xs font-bold uppercase text-royal">
-            ☕ OPEN KO-FI ↗
-          </a>
+          <!-- Left Page Footer Metadata -->
+          <div class="pt-3 border-t border-dashed border-nightSkies/40 flex items-center justify-between font-mono text-[11px] text-nightSkies/80">
+            <span>PRINTED WITH SOY INKS // PINK + BLUE + LIME</span>
+            <span class="font-bold text-nightSkies">P. 01</span>
+          </div>
         </div>
+
+        <!-- RIGHT PAGE: INTERACTIVE "WHAT'S YOUR BUILD?" QUIZ ROUTER -->
+        <div class="p-5 sm:p-8 lg:p-10 book-gutter-right relative flex flex-col justify-between bg-risoPink/[0.06]">
+          <div>
+            <!-- Quiz Header Banner -->
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-pixel text-[10px] sm:text-xs text-risoPink tracking-wider uppercase">
+                ★ INTERACTIVE ZINE QUIZ
+              </span>
+              <span class="px-2 py-0.5 rounded bg-risoBlue text-white font-mono text-[10px] font-bold">
+                30-SEC ROUTER
+              </span>
+            </div>
+
+            <div class="relative mb-4">
+              <h2 class="font-serif font-black text-3xl sm:text-4xl text-nightSkies leading-tight">
+                What’s Your <span class="italic text-risoPink underline decoration-wavy decoration-risoBlue">Build?</span>
+              </h2>
+              <p class="mt-1.5 text-xs sm:text-sm text-nightSkies/85 font-medium">
+                Pick what brought you to the zine today and flip straight to the matching spread:
+              </p>
+            </div>
+
+            <!-- 3 Clickable Riso-Pink Magazine Quiz Option Cards -->
+            <div class="space-y-3 my-4">
+              <!-- Option A -->
+              <button
+                onclick="switchSpread(1)"
+                class="w-full text-left group p-3.5 sm:p-4 rounded-2xl border-2 border-nightSkies bg-white hover:bg-powderLime transition-all shadow-[4px_4px_0px_#FF3B9A] hover:shadow-[4px_4px_0px_#000181] hover:-translate-y-0.5 flex items-start gap-3.5"
+              >
+                <span class="shrink-0 w-9 h-9 rounded-full bg-risoPink text-white border-2 border-nightSkies font-serif italic font-black text-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                  A.
+                </span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-sm sm:text-base text-nightSkies">Try My Live Apps</span>
+                    <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-sunnyYellow border border-nightSkies text-nightSkies">
+                      SPREAD 02 →
+                    </span>
+                  </div>
+                  <p class="text-xs text-nightSkies/80 mt-0.5">
+                    Generate custom sewing patterns on <strong>PrintYourFit</strong>, play <strong>Linux Cake</strong>, or explore <strong>GitHubby</strong>.
+                  </p>
+                </div>
+              </button>
+
+              <!-- Option B -->
+              <button
+                onclick="switchSpread(2)"
+                class="w-full text-left group p-3.5 sm:p-4 rounded-2xl border-2 border-nightSkies bg-white hover:bg-risoViolet/45 transition-all shadow-[4px_4px_0px_#006EE9] hover:shadow-[4px_4px_0px_#000181] hover:-translate-y-0.5 flex items-start gap-3.5"
+              >
+                <span class="shrink-0 w-9 h-9 rounded-full bg-risoBlue text-white border-2 border-nightSkies font-serif italic font-black text-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                  B.
+                </span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-sm sm:text-base text-nightSkies">Hire Me for Design & Dev</span>
+                    <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-risoViolet border border-nightSkies text-nightSkies">
+                      SPREAD 03 →
+                    </span>
+                  </div>
+                  <p class="text-xs text-nightSkies/80 mt-0.5">
+                    48–72 hr landing pages, interactive UI/UX prototypes, brand zines, and my full desk & dev stack.
+                  </p>
+                </div>
+              </button>
+
+              <!-- Option C -->
+              <button
+                onclick="switchSpread(3)"
+                class="w-full text-left group p-3.5 sm:p-4 rounded-2xl border-2 border-nightSkies bg-white hover:bg-sunnyYellow/65 transition-all shadow-[4px_4px_0px_#000181] hover:-translate-y-0.5 flex items-start gap-3.5"
+              >
+                <span class="shrink-0 w-9 h-9 rounded-full bg-sunnyYellow text-nightSkies border-2 border-nightSkies font-serif italic font-black text-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                  C.
+                </span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-sm sm:text-base text-nightSkies">Investor / Collab Deck</span>
+                    <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-powderLime border border-nightSkies text-nightSkies">
+                      SPREAD 04 →
+                    </span>
+                  </div>
+                  <p class="text-xs text-nightSkies/80 mt-0.5">
+                    Thesis, beta traction (105+ testers), and partnership roadmap for <strong>PrintYourFit</strong> & <strong>MERX</strong>.
+                  </p>
+                </div>
+              </button>
+            </div>
+
+            <!-- Mini Y2K OS Status Window -->
+            <div class="mt-4 rounded-xl border-2 border-nightSkies bg-white overflow-hidden shadow-[3px_3px_0px_#000181]">
+              <div class="y2k-titlebar px-3 py-1 flex items-center justify-between text-white font-pixel text-[9px]">
+                <span>DISPATCH.EXE — LIVE STUDIO STATUS</span>
+                <span class="px-1.5 bg-paper text-nightSkies border border-nightSkies">_ □ ×</span>
+              </div>
+              <div class="p-3 font-mono text-[11px] flex flex-wrap items-center justify-between gap-2 bg-paper">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse border border-nightSkies"></span>
+                  <span><strong>AVAILABILITY:</strong> Open for Q4/Q1 Sprint Builds</span>
+                </div>
+                <span class="text-risoPink font-bold">TEMPE, AZ (MST)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Page Footer Metadata -->
+          <div class="pt-3 mt-4 border-t border-dashed border-nightSkies/40 flex items-center justify-between font-mono text-[11px] text-nightSkies/80">
+            <span>FLIP USING TABS OR CORNERS BELOW</span>
+            <span class="font-bold text-nightSkies">P. 02</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SPREAD 02: APPS (SHIPPED SOFTWARE & LAB)                              -->
+      <!-- ===================================================================== -->
+      <section id="spread-1" class="spread-view hidden spread-animate grid grid-cols-1 lg:grid-cols-2">
+
+        <!-- LEFT PAGE: APPS 01 & 02 -->
+        <div class="p-5 sm:p-8 lg:p-10 book-gutter-left flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-powderLime border border-nightSkies font-mono text-[10px] font-bold text-nightSkies">
+                CATALOG // SHIPPED SOFTWARE
+              </span>
+              <span class="font-mono text-[11px] text-risoBlue font-bold">01 — 02</span>
+            </div>
+
+            <h2 class="riso-title-overprint font-serif font-black text-3xl sm:text-4xl text-nightSkies mb-5">
+              Production <span class="italic text-risoPink">Builds</span>
+            </h2>
+
+            <!-- APP 01: PrintYourFit -->
+            <article class="relative p-4 sm:p-5 rounded-2xl border-2 border-nightSkies bg-white mb-5 riso-card-shift shadow-[5px_5px_0px_#FF3B9A]">
+              <!-- Numbered Badge 01 -->
+              <div class="absolute -top-3.5 -left-3 w-9 h-9 rounded-full bg-sunnyYellow border-2 border-nightSkies font-mono font-bold text-sm flex items-center justify-center shadow-[2px_2px_0px_#000181]">
+                01
+              </div>
+              <!-- Status Stamp -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pl-5 mb-2">
+                <h3 class="font-serif font-black text-xl sm:text-2xl text-nightSkies">PrintYourFit</h3>
+                <span class="px-2 py-0.5 rounded-md bg-powderLime border border-nightSkies font-pixel text-[9px] text-nightSkies">
+                  ● LIVE IN PRODUCTION
+                </span>
+              </div>
+
+              <!-- Halftone CAD Preview Banner -->
+              <div class="my-2.5 p-3 rounded-xl border border-nightSkies bg-risoPink/10 halftone-pink relative overflow-hidden">
+                <div class="bg-paper/95 backdrop-blur-xs p-2.5 rounded-lg border border-nightSkies flex items-center justify-between gap-3">
+                  <div class="font-mono text-[10px] leading-snug text-nightSkies">
+                    <div class="font-bold text-risoBlue">PARAMETRIC CAD ENGINE v2.4</div>
+                    <div>Drafting: Aldrich & Müller Formulas</div>
+                    <div>Output: 3D Preview + Home-Grid PDF</div>
+                  </div>
+                  <!-- Mini Pattern Drafting Vector -->
+                  <svg viewBox="0 0 80 54" class="w-16 h-11 shrink-0">
+                    <rect x="2" y="2" width="76" height="50" rx="4" fill="#FAF6EE" stroke="#000181" stroke-width="1.5" stroke-dasharray="3 2"/>
+                    <path d="M14 44 L14 14 Q28 22 36 10 L46 10 Q44 26 64 26 L64 44 Z" fill="#FF3B9A" fill-opacity="0.25" stroke="#000181" stroke-width="1.5"/>
+                    <line x1="36" y1="10" x2="36" y2="44" stroke="#006EE9" stroke-width="1" stroke-dasharray="2 2"/>
+                  </svg>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm text-nightSkies/90 leading-relaxed mb-3">
+                Deterministic parametric CAD sewing-pattern generator using <strong>Aldrich & Müller drafting formulas</strong>, real-time 3D garment customization, and printable home-grid PDFs tailored to exact body measurements.
+              </p>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-nightSkies/15">
+                <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                  <span class="px-2 py-0.5 rounded bg-paperDark border border-nightSkies/40">Three.js</span>
+                  <span class="px-2 py-0.5 rounded bg-paperDark border border-nightSkies/40">Parametric CAD</span>
+                  <span class="px-2 py-0.5 rounded bg-paperDark border border-nightSkies/40">PDF Engine</span>
+                </div>
+                <a
+                  href="https://www.printyourfit.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3 py-1.5 rounded-lg bg-risoPink text-white border-2 border-nightSkies font-mono text-xs font-bold hover:bg-nightSkies transition-colors shadow-[2px_2px_0px_#000181]"
+                >
+                  LAUNCH APP ↗
+                </a>
+              </div>
+            </article>
+
+            <!-- APP 02: Linux Cake -->
+            <article class="relative p-4 sm:p-5 rounded-2xl border-2 border-nightSkies bg-white riso-card-shift shadow-[5px_5px_0px_#006EE9]">
+              <!-- Numbered Badge 02 -->
+              <div class="absolute -top-3.5 -left-3 w-9 h-9 rounded-full bg-powderLime border-2 border-nightSkies font-mono font-bold text-sm flex items-center justify-center shadow-[2px_2px_0px_#000181]">
+                02
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pl-5 mb-2">
+                <h3 class="font-serif font-black text-xl sm:text-2xl text-nightSkies">Linux Cake</h3>
+                <span class="px-2 py-0.5 rounded-md bg-sunnyYellow border border-nightSkies font-pixel text-[9px] text-nightSkies">
+                  ★ PLAYABLE WEB APP
+                </span>
+              </div>
+
+              <p class="text-xs sm:text-sm text-nightSkies/90 leading-relaxed mb-3">
+                Pastel cake-themed interactive web tutorial for mastering Linux terminal fundamentals (<code class="px-1 bg-risoViolet/35 rounded font-mono text-xs">cd</code>, <code class="px-1 bg-risoViolet/35 rounded font-mono text-xs">grep</code>, <code class="px-1 bg-risoViolet/35 rounded font-mono text-xs">chmod</code>, pipes) without intimidating black-box CLI anxiety.
+              </p>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-nightSkies/15">
+                <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                  <span class="px-2 py-0.5 rounded bg-paperDark border border-nightSkies/40">Interactive CLI</span>
+                  <span class="px-2 py-0.5 rounded bg-paperDark border border-nightSkies/40">EdTech</span>
+                </div>
+                <a
+                  href="https://lumpyspaceprogrammer.github.io/linux-cake/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3 py-1.5 rounded-lg bg-risoBlue text-white border-2 border-nightSkies font-mono text-xs font-bold hover:bg-nightSkies transition-colors shadow-[2px_2px_0px_#000181]"
+                >
+                  PLAY TUTORIAL ↗
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="pt-3 mt-4 border-t border-dashed border-nightSkies/40 flex items-center justify-between font-mono text-[11px] text-nightSkies/80">
+            <span>APPS & EXPERIMENTS // PART I</span>
+            <span class="font-bold text-nightSkies">P. 03</span>
+          </div>
+        </div>
+
+        <!-- RIGHT PAGE: APPS 03 & 04 (LAB & ARCHITECTURE) -->
+        <div class="p-5 sm:p-8 lg:p-10 book-gutter-right flex flex-col justify-between bg-risoBlue/[0.04]">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-risoViolet border border-nightSkies font-mono text-[10px] font-bold text-nightSkies">
+                R&D LAB // PROTOCOL & ZINE TOOLS
+              </span>
+              <span class="font-mono text-[11px] text-risoPink font-bold">03 — 04</span>
+            </div>
+
+            <h2 class="riso-title-overprint font-serif font-black text-3xl sm:text-4xl text-nightSkies mb-5">
+              Lab & <span class="italic text-risoBlue">Systems</span>
+            </h2>
+
+            <!-- APP 03: GitHubby -->
+            <article class="relative p-4 sm:p-5 rounded-2xl border-2 border-nightSkies bg-white mb-5 riso-card-shift shadow-[5px_5px_0px_#E8A0FF]">
+              <!-- Numbered Badge 03 -->
+              <div class="absolute -top-3.5 -left-3 w-9 h-9 rounded-full bg-sunnyYellow border-2 border-nightSkies font-mono font-bold text-sm flex items-center justify-center shadow-[2px_2px_0px_#000181]">
+                03
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pl-5 mb-2">
+                <h3 class="font-serif font-black text-xl sm:text-2xl text-nightSkies">GitHubby</h3>
+                <span class="px-2 py-0.5 rounded-md bg-risoViolet border border-nightSkies font-pixel text-[9px] text-nightSkies">
+                  ✦ LAB BUILD
+                </span>
+              </div>
+
+              <!-- Mini Zine-Git Preview Box -->
+              <div class="my-2.5 p-2.5 rounded-xl border border-nightSkies bg-paperDark font-mono text-[11px] text-nightSkies">
+                <div class="flex items-center justify-between text-[10px] text-risoBlue font-bold mb-1">
+                  <span>TRANSLATOR LAYER // GIT REST API</span>
+                  <span>NO CLI PANIC</span>
+                </div>
+                <p class="text-xs italic">
+                  “Save snapshot to cloud” → <span class="text-risoPink font-semibold">git commit & push</span>
+                </p>
+              </div>
+
+              <p class="text-xs sm:text-sm text-nightSkies/90 leading-relaxed mb-3">
+                Mixed-medium Y2K zine interface wired directly to the <strong>GitHub REST API</strong> for plain-English repository management, pull requests, and one-click safe rollbacks.
+              </p>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-nightSkies/15">
+                <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                  <span class="px-2 py-0.5 rounded bg-paperDark border border-nightSkies/40">GitHub REST API</span>
+                  <span class="px-2 py-0.5 rounded bg-paperDark border border-nightSkies/40">Plain-English UX</span>
+                </div>
+                <a
+                  href="https://github.com/lumpyspaceprogrammer"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3 py-1 rounded-lg bg-white border-2 border-nightSkies font-mono text-xs font-bold text-nightSkies hover:bg-powderLime transition-colors"
+                >
+                  VIEW REPOS ↗
+                </a>
+              </div>
+            </article>
+
+            <!-- APP 04: MERX & Luxxie -->
+            <article class="relative p-4 sm:p-5 rounded-2xl border-2 border-nightSkies bg-white riso-card-shift shadow-[5px_5px_0px_#D0FFA4]">
+              <!-- Numbered Badge 04 -->
+              <div class="absolute -top-3.5 -left-3 w-9 h-9 rounded-full bg-powderLime border-2 border-nightSkies font-mono font-bold text-sm flex items-center justify-center shadow-[2px_2px_0px_#000181]">
+                04
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pl-5 mb-2">
+                <h3 class="font-serif font-black text-xl sm:text-2xl text-nightSkies">MERX & Luxxie</h3>
+                <span class="px-2 py-0.5 rounded-md bg-nightSkies text-powderLime border border-nightSkies font-pixel text-[9px]">
+                  ◈ IN ARCHITECTURE
+                </span>
+              </div>
+
+              <p class="text-xs sm:text-sm text-nightSkies/90 leading-relaxed mb-3">
+                Decentralized creator-run talent agency DAO (<em>“models with true agency”</em>) paired with SFW live-streamer split-pay rails and interactive AI digital twin <strong>Luxxie</strong>.
+              </p>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-nightSkies/15">
+                <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                  <span class="px-2 py-0.5 rounded bg-paperDark border border-nightSkies/40">Creator DAO</span>
+                  <span class="px-2 py-0.5 rounded bg-paperDark border border-nightSkies/40">Split-Pay</span>
+                  <span class="px-2 py-0.5 rounded bg-paperDark border border-nightSkies/40">AI Twin</span>
+                </div>
+                <button
+                  onclick="switchSpread(3)"
+                  class="px-3 py-1 rounded-lg bg-sunnyYellow border-2 border-nightSkies font-mono text-xs font-bold text-nightSkies hover:bg-risoPink hover:text-white transition-colors"
+                >
+                  READ THESIS →
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="pt-3 mt-4 border-t border-dashed border-nightSkies/40 flex items-center justify-between font-mono text-[11px] text-nightSkies/80">
+            <span>APPS & EXPERIMENTS // PART II</span>
+            <span class="font-bold text-nightSkies">P. 04</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SPREAD 03: CLOSET (SERVICES & SUPPLY CLOSET)                          -->
+      <!-- ===================================================================== -->
+      <section id="spread-2" class="spread-view hidden spread-animate grid grid-cols-1 lg:grid-cols-2">
+
+        <!-- LEFT PAGE: HIRE SKATE — STUDIO MENU -->
+        <div class="p-5 sm:p-8 lg:p-10 book-gutter-left flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-risoPink text-white font-mono text-[10px] font-bold">
+                STUDIO COMMISSIONS // OPEN
+              </span>
+              <span class="font-mono text-[11px] text-nightSkies font-bold">FAST TURNAROUND</span>
+            </div>
+
+            <h2 class="riso-title-overprint font-serif font-black text-3xl sm:text-4xl text-nightSkies mb-2">
+              Hire <span class="italic text-risoPink">Skate</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-nightSkies/85 mb-4">
+              High-craft product design, tactile web builds, and rapid MVPs shipped without agency bloat.
+            </p>
+
+            <!-- Studio Menu Cards -->
+            <div class="space-y-3 mb-5">
+              <!-- Package 1 -->
+              <div class="p-3.5 rounded-xl border-2 border-nightSkies bg-white shadow-[3px_3px_0px_#FF3B9A]">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <h3 class="font-bold text-sm sm:text-base text-nightSkies">1. Rapid Landing Page / Zine Site</h3>
+                  <span class="px-2 py-0.5 rounded bg-powderLime border border-nightSkies font-mono text-[10px] font-bold">
+                    48–72 HRS
+                  </span>
+                </div>
+                <p class="text-xs text-nightSkies/80">
+                  Custom responsive single-page web experience with editorial typography, interactive polish, and clean deployment.
+                </p>
+              </div>
+
+              <!-- Package 2 -->
+              <div class="p-3.5 rounded-xl border-2 border-nightSkies bg-white shadow-[3px_3px_0px_#006EE9]">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <h3 class="font-bold text-sm sm:text-base text-nightSkies">2. Interactive UI/UX Prototype</h3>
+                  <span class="px-2 py-0.5 rounded bg-sunnyYellow border border-nightSkies font-mono text-[10px] font-bold">
+                    FIGMA + LIVE CODE
+                  </span>
+                </div>
+                <p class="text-xs text-nightSkies/80">
+                  Clickable user flows, design system tokens, and working front-end code ready for user testing or investor demos.
+                </p>
+              </div>
+
+              <!-- Package 3 -->
+              <div class="p-3.5 rounded-xl border-2 border-nightSkies bg-white shadow-[3px_3px_0px_#E8A0FF]">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <h3 class="font-bold text-sm sm:text-base text-nightSkies">3. Brand & Visual Identity Pack</h3>
+                  <span class="px-2 py-0.5 rounded bg-risoViolet border border-nightSkies font-mono text-[10px] font-bold">
+                    ZINE + DIGITAL
+                  </span>
+                </div>
+                <p class="text-xs text-nightSkies/80">
+                  Wordmarks, Riso/Y2K color & type direction, social kits, and print-ready collateral.
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Project Brief Builder Trigger -->
+            <div class="p-4 rounded-2xl border-2 border-nightSkies bg-powderLime/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div>
+                <div class="font-bold text-sm text-nightSkies">Ready to kick off a sprint?</div>
+                <div class="font-mono text-[11px] text-nightSkies/80">Build a quick brief → sends straight to hello@byskate.com</div>
+              </div>
+              <button
+                onclick="openBriefModal()"
+                class="shrink-0 px-4 py-2 rounded-xl bg-nightSkies text-white hover:bg-risoPink font-mono text-xs font-bold border-2 border-nightSkies transition-colors shadow-[3px_3px_0px_#FF3B9A]"
+              >
+                SEND PROJECT BRIEF ✉
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-3 mt-4 border-t border-dashed border-nightSkies/40 flex items-center justify-between font-mono text-[11px] text-nightSkies/80">
+            <span>STUDIO SERVICES & RATES</span>
+            <span class="font-bold text-nightSkies">P. 05</span>
+          </div>
+        </div>
+
+        <!-- RIGHT PAGE: SUPPLY CLOSET — STACK & GEAR -->
+        <div class="p-5 sm:p-8 lg:p-10 book-gutter-right flex flex-col justify-between bg-risoViolet/[0.12]">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-pixel text-[10px] text-risoPink">★ FAVORITE TOOLS & HARDWARE</span>
+              <span class="font-mono text-[11px] text-risoBlue font-bold">SUPPLY CLOSET</span>
+            </div>
+
+            <h2 class="riso-title-overprint font-serif italic font-black text-3xl sm:text-4xl text-nightSkies mb-4">
+              Supply <span class="not-italic text-risoBlue">Closet</span>
+            </h2>
+
+            <!-- Editorial 2-Column Supply Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Supply 01 -->
+              <div class="p-3.5 rounded-2xl border-2 border-nightSkies bg-white relative">
+                <span class="inline-block px-2 py-0.5 rounded-full bg-sunnyYellow border border-nightSkies font-mono text-[10px] font-bold mb-1.5">
+                  01 // CORE DEV STACK
+                </span>
+                <p class="text-xs text-nightSkies/90 leading-relaxed">
+                  <strong>Google AI Studio, Gemini, Firebase, Vercel, GitHub,</strong> and <strong>Stripe</strong> for shipping full-stack apps at solo-founder velocity.
+                </p>
+              </div>
+
+              <!-- Supply 02 -->
+              <div class="p-3.5 rounded-2xl border-2 border-nightSkies bg-white relative">
+                <span class="inline-block px-2 py-0.5 rounded-full bg-powderLime border border-nightSkies font-mono text-[10px] font-bold mb-1.5">
+                  02 // DESIGN & PROTO
+                </span>
+                <p class="text-xs text-nightSkies/90 leading-relaxed">
+                  <strong>Figma, Penpot, Canva,</strong> and <strong>Adobe Express</strong> for mixing Swiss grids, halftone textures, and tactile Y2K widgets.
+                </p>
+              </div>
+
+              <!-- Supply 03 -->
+              <div class="p-3.5 rounded-2xl border-2 border-nightSkies bg-white relative sm:col-span-2">
+                <span class="inline-block px-2 py-0.5 rounded-full bg-risoViolet border border-nightSkies font-mono text-[10px] font-bold mb-1.5">
+                  03 // HARDWARE & DESK ESSENTIALS
+                </span>
+                <p class="text-xs text-nightSkies/90 leading-relaxed">
+                  Tactile clicky mechanical keyboards for late-night debugging + a <strong>2" thermal receipt printer</strong> for printing zero-ink, low-waste zine business cards on the spot.
+                </p>
+              </div>
+
+              <!-- Supply 04: Ko-fi Tip Jar -->
+              <div class="p-4 rounded-2xl border-2 border-nightSkies bg-sunnyYellow/85 relative sm:col-span-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-[4px_4px_0px_#000181]">
+                <div>
+                  <span class="inline-block px-2 py-0.5 rounded-full bg-nightSkies text-white font-mono text-[10px] font-bold mb-1">
+                    04 // SUPPORT THE ZINE
+                  </span>
+                  <p class="text-xs text-nightSkies font-medium">
+                    Enjoying the open-source tools, tutorials, or zine experiments? Buy Skate a coffee or roll of thermal receipt paper!
+                  </p>
+                </div>
+                <a
+                  href="https://ko-fi.com/byskate"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="shrink-0 px-3.5 py-2 rounded-xl bg-risoPink text-white border-2 border-nightSkies font-mono text-xs font-bold hover:bg-nightSkies transition-colors shadow-[2px_2px_0px_#000181]"
+                >
+                  ♥ KO-FI.COM/BYSKATE ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 mt-4 border-t border-dashed border-nightSkies/40 flex items-center justify-between font-mono text-[11px] text-nightSkies/80">
+            <span>TOOLS, HARDWARE & PATRONAGE</span>
+            <span class="font-bold text-nightSkies">P. 06</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SPREAD 04: PITCH (INVESTORS & COLLABORATIONS)                         -->
+      <!-- ===================================================================== -->
+      <section id="spread-3" class="spread-view hidden spread-animate grid grid-cols-1 lg:grid-cols-2">
+
+        <!-- LEFT PAGE: VENTURE THESIS & TRACTION -->
+        <div class="p-5 sm:p-8 lg:p-10 book-gutter-left flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-sunnyYellow border border-nightSkies font-mono text-[10px] font-bold text-nightSkies">
+                TEAR-OUT BRIEFING SHEET // 2026
+              </span>
+              <span class="font-mono text-[11px] text-risoPink font-bold">INVESTORS & PARTNERS</span>
+            </div>
+
+            <h2 class="riso-title-overprint font-serif font-black text-3xl sm:text-4xl text-nightSkies mb-4">
+              Venture <span class="italic text-risoBlue">Thesis</span>
+            </h2>
+
+            <!-- Thesis Card 1: PrintYourFit -->
+            <div class="p-4 rounded-2xl border-2 border-nightSkies bg-white mb-4 shadow-[4px_4px_0px_#FF3B9A]">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <h3 class="font-serif font-black text-lg sm:text-xl text-nightSkies">01. PrintYourFit</h3>
+                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-powderLime border border-nightSkies">
+                  CUSTOM APPAREL CAD
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-nightSkies/90 leading-relaxed mb-3">
+                Standardized sizing fails real bodies, while bespoke tailoring doesn't scale. <strong>PrintYourFit</strong> bridges digital 3D fashion and physical home/micro-factory sewing using deterministic parametric CAD equations—turning exact user measurements into ready-to-cut patterns in seconds.
+              </p>
+              <!-- Traction Metrics Row -->
+              <div class="grid grid-cols-2 gap-2 pt-2 border-t border-nightSkies/15 font-mono">
+                <div class="p-2 rounded-lg bg-paperDark">
+                  <div class="text-base sm:text-lg font-bold text-risoPink">105+</div>
+                  <div class="text-[10px] text-nightSkies/80">Closed Beta Sewists</div>
+                </div>
+                <div class="p-2 rounded-lg bg-paperDark">
+                  <div class="text-base sm:text-lg font-bold text-risoBlue">LIVE</div>
+                  <div class="text-[10px] text-nightSkies/80">Production at printyourfit.com</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Thesis Card 2: MERX -->
+            <div class="p-4 rounded-2xl border-2 border-nightSkies bg-white shadow-[4px_4px_0px_#006EE9]">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <h3 class="font-serif font-black text-lg sm:text-xl text-nightSkies">02. MERX Infrastructure</h3>
+                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-risoViolet border border-nightSkies">
+                  CREATOR ECONOMY
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-nightSkies/90 leading-relaxed">
+                Replacing predatory talent middlemen with transparent, creator-owned governance, automated split-pay rails for SFW live-streamers, and brand-safe AI digital twins (<strong>Luxxie</strong>).
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-3 mt-4 border-t border-dashed border-nightSkies/40 flex items-center justify-between font-mono text-[11px] text-nightSkies/80">
+            <span>VENTURE THESIS & MILESTONES</span>
+            <span class="font-bold text-nightSkies">P. 07</span>
+          </div>
+        </div>
+
+        <!-- RIGHT PAGE: PARTNERSHIP ASKS & DIRECT CONTACT TEAR-OUT -->
+        <div class="p-5 sm:p-8 lg:p-10 book-gutter-right flex flex-col justify-between bg-sunnyYellow/[0.14]">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-pixel text-[10px] text-nightSkies">✂ DETACH & REACH OUT</span>
+              <span class="font-mono text-[11px] text-risoBlue font-bold">COLLABORATION</span>
+            </div>
+
+            <h2 class="riso-title-overprint font-serif font-black text-3xl sm:text-4xl text-nightSkies mb-4">
+              What We’re <span class="italic text-risoPink">Seeking</span>
+            </h2>
+
+            <ul class="space-y-3 mb-5 text-xs sm:text-sm">
+              <li class="p-3 rounded-xl border-2 border-nightSkies bg-white flex items-start gap-3">
+                <span class="shrink-0 w-6 h-6 rounded-full bg-risoPink text-white font-mono text-xs font-bold flex items-center justify-center">1</span>
+                <div>
+                  <strong class="text-nightSkies">Pre-Seed / Angel Backing:</strong> Partners who understand computational fashion, maker tools, and high-margin vertical SaaS.
+                </div>
+              </li>
+              <li class="p-3 rounded-xl border-2 border-nightSkies bg-white flex items-start gap-3">
+                <span class="shrink-0 w-6 h-6 rounded-full bg-risoBlue text-white font-mono text-xs font-bold flex items-center justify-center">2</span>
+                <div>
+                  <strong class="text-nightSkies">Indie Pattern Designers & Fabric Mills:</strong> Co-branded parametric block collaborations and digital-to-physical capsule drops.
+                </div>
+              </li>
+              <li class="p-3 rounded-xl border-2 border-nightSkies bg-white flex items-start gap-3">
+                <span class="shrink-0 w-6 h-6 rounded-full bg-powderLime text-nightSkies border border-nightSkies font-mono text-xs font-bold flex items-center justify-center">3</span>
+                <div>
+                  <strong class="text-nightSkies">Creative Tech Advisories:</strong> Rapid product design, AI workflow integration, and consumer UX sprints.
+                </div>
+              </li>
+            </ul>
+
+            <!-- Tear-Out Contact Card with One-Click Copy -->
+            <div class="p-4 sm:p-5 rounded-2xl border-2 border-dashed border-nightSkies bg-white relative shadow-[5px_5px_0px_#FF3B9A]">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-risoPink font-bold mb-1">
+                DIRECT FOUNDER LINE // NO GATEKEEPERS
+              </div>
+              <div class="font-serif font-black text-xl sm:text-2xl text-nightSkies mb-3 break-all">
+                hello@byskate.com
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  onclick="copyEmail()"
+                  class="px-3.5 py-2 rounded-xl bg-risoPink text-white border-2 border-nightSkies font-mono text-xs font-bold hover:bg-nightSkies transition-colors shadow-[2px_2px_0px_#000181]"
+                >
+                  📋 COPY EMAIL ADDRESS
+                </button>
+                <a
+                  href="mailto:hello@byskate.com?subject=BySkate%20%2F%20PrintYourFit%20Inquiry"
+                  class="px-3.5 py-2 rounded-xl bg-powderLime text-nightSkies border-2 border-nightSkies font-mono text-xs font-bold hover:bg-sunnyYellow transition-colors"
+                >
+                  OPEN MAIL APP ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 mt-4 border-t border-dashed border-nightSkies/40 flex items-center justify-between font-mono text-[11px] text-nightSkies/80">
+            <span>END OF ISSUE NO. 04 // BYSKATE.COM</span>
+            <span class="font-bold text-nightSkies">P. 08</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM ZINE PAGE-FLIP FOOTER BAR (PREV / PAGE DOTS / NEXT) -->
+      <footer class="w-full border-t-2 border-nightSkies bg-paperDark/90 px-4 sm:px-7 py-2.5 flex items-center justify-between gap-2 font-mono text-xs">
+        <button
+          onclick="prevSpread()"
+          id="btn-prev"
+          class="px-3 py-1.5 rounded-lg border-2 border-nightSkies bg-white hover:bg-powderLime disabled:opacity-40 disabled:pointer-events-none font-bold text-[11px] sm:text-xs transition-colors flex items-center gap-1"
+        >
+          <span>← PREV</span>
+          <span class="hidden sm:inline">SPREAD</span>
+        </button>
+
+        <!-- Page Indicator Dots -->
+        <div class="flex items-center gap-2" aria-label="Spread Progress">
+          <button onclick="switchSpread(0)" id="dot-0" class="w-3 h-3 rounded-full border border-nightSkies bg-risoPink transition-transform scale-110" title="Spread 01: Index"></button>
+          <button onclick="switchSpread(1)" id="dot-1" class="w-3 h-3 rounded-full border border-nightSkies bg-white hover:bg-powderLime transition-transform" title="Spread 02: Apps"></button>
+          <button onclick="switchSpread(2)" id="dot-2" class="w-3 h-3 rounded-full border border-nightSkies bg-white hover:bg-risoViolet transition-transform" title="Spread 03: Closet"></button>
+          <button onclick="switchSpread(3)" id="dot-3" class="w-3 h-3 rounded-full border border-nightSkies bg-white hover:bg-sunnyYellow transition-transform" title="Spread 04: Pitch"></button>
+        </div>
+
+        <button
+          onclick="nextSpread()"
+          id="btn-next"
+          class="px-3 py-1.5 rounded-lg border-2 border-nightSkies bg-risoPink text-white hover:bg-risoBlue disabled:opacity-40 disabled:pointer-events-none font-bold text-[11px] sm:text-xs transition-colors flex items-center gap-1 shadow-[2px_2px_0px_#000181]"
+        >
+          <span class="hidden sm:inline">NEXT</span>
+          <span>SPREAD →</span>
+        </button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE Y2K PROJECT BRIEF MODAL (NO ALERT/CONFIRM USED)           -->
+  <!-- ===================================================================== -->
+  <div id="brief-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-xs p-3 sm:p-5">
+    <div class="w-full max-w-md rounded-2xl border-2 border-nightSkies bg-paper shadow-[8px_8px_0px_#FF3B9A] overflow-hidden">
+      <div class="y2k-titlebar px-4 py-2 flex items-center justify-between text-white font-pixel text-[10px]">
+        <span>PROJECT_BRIEF.EXE — SEND TO SKATE</span>
+        <button onclick="closeBriefModal()" class="px-2 py-0.5 bg-paper text-nightSkies border border-nightSkies font-bold hover:bg-sunnyYellow">
+          ×
+        </button>
       </div>
+
+      <form onsubmit="submitProjectBrief(event)" class="p-4 sm:p-5 space-y-3">
+        <div>
+          <label class="block font-mono text-[11px] font-bold text-nightSkies mb-1">SELECT SPRINT TYPE</label>
+          <select id="brief-service" class="w-full px-3 py-2 rounded-xl border-2 border-nightSkies bg-white font-sans text-xs sm:text-sm font-medium focus:outline-none focus:border-risoPink">
+            <option value="Rapid Landing Page / Zine Site (48-72 hrs)">Rapid Landing Page / Zine Site (48–72 hrs)</option>
+            <option value="Interactive UI/UX Prototype (Figma + Code)">Interactive UI/UX Prototype (Figma + Live Code)</option>
+            <option value="Brand & Visual Identity Pack">Brand & Visual Identity Pack</option>
+            <option value="Custom Full-Stack / Parametric Tool">Custom Full-Stack / Parametric Tool</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[11px] font-bold text-nightSkies mb-1">YOUR NAME / STUDIO</label>
+          <input
+            type="text"
+            id="brief-name"
+            required
+            placeholder="e.g. Maya @ Studio Nova"
+            class="w-full px-3 py-2 rounded-xl border-2 border-nightSkies bg-white font-sans text-xs sm:text-sm focus:outline-none focus:border-risoPink"
+          />
+        </div>
+
+        <div>
+          <label class="block font-mono text-[11px] font-bold text-nightSkies mb-1">WHAT ARE WE BUILDING?</label>
+          <textarea
+            id="brief-notes"
+            rows="3"
+            required
+            placeholder="Tell me about your timeline, vibe, and goals..."
+            class="w-full px-3 py-2 rounded-xl border-2 border-nightSkies bg-white font-sans text-xs sm:text-sm focus:outline-none focus:border-risoPink"
+          ></textarea>
+        </div>
+
+        <div class="pt-1 flex flex-wrap items-center justify-end gap-2">
+          <button
+            type="button"
+            onclick="closeBriefModal()"
+            class="px-3.5 py-2 rounded-xl border-2 border-nightSkies bg-white font-mono text-xs font-bold hover:bg-paperDark"
+          >
+            CANCEL
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-xl border-2 border-nightSkies bg-risoPink text-white font-mono text-xs font-bold hover:bg-nightSkies transition-colors shadow-[3px_3px_0px_#000181]"
+          >
+            LAUNCH EMAIL DRAFT ↗
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION BANNER                                             -->
+  <!-- ===================================================================== -->
+  <div
+    id="riso-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200"
+  >
+    <div class="px-4 py-2 rounded-full border-2 border-nightSkies bg-powderLime text-nightSkies font-mono text-xs font-bold shadow-[4px_4px_0px_#FF3B9A] flex items-center gap-2 whitespace-nowrap">
+      <span>★</span>
+      <span id="toast-message">Copied hello@byskate.com to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE ZINE CONTROLLER SCRIPT                                    -->
+  <!-- ===================================================================== -->
   <script>
-    // Safe clipboard copy helper compatible with sandboxed iframes
-    function copyText(text, successMessage = 'Spell copied to clipboard!') {
-      try {
-        const tempInput = document.createElement('textarea');
-        tempInput.value = text;
-        tempInput.setAttribute('readonly', '');
-        tempInput.style.position = 'fixed';
-        tempInput.style.left = '-9999px';
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        tempInput.setSelectionRange(0, 99999);
-        document.execCommand('copy');
-        document.body.removeChild(tempInput);
-        showToast(successMessage);
-      } catch (err) {
-        showToast('Select and copy the text box directly!');
+    let currentSpread = 0;
+    const totalSpreads = 4;
+    const spreadLabels = [
+      'SPREAD 01 / 04 — INDEX',
+      'SPREAD 02 / 04 — APPS & LAB',
+      'SPREAD 03 / 04 — CLOSET',
+      'SPREAD 04 / 04 — PITCH'
+    ];
+
+    const tabDefaultColors = ['bg-paper', 'bg-powderLime', 'bg-risoViolet', 'bg-sunnyYellow'];
+
+    /**
+     * Switches the active zine spread and updates tabs, dots, and prev/next states.
+     */
+    function switchSpread(index) {
+      if (index < 0 || index >= totalSpreads) return;
+      currentSpread = index;
+
+      // Update spread visibility with page-turn animation
+      for (let i = 0; i < totalSpreads; i++) {
+        const section = document.getElementById(`spread-${i}`);
+        const tab = document.getElementById(`tab-${i}`);
+        const dot = document.getElementById(`dot-${i}`);
+
+        if (i === index) {
+          section.classList.remove('hidden');
+          // Retrigger entrance animation
+          section.classList.remove('spread-animate');
+          void section.offsetWidth;
+          section.classList.add('spread-animate');
+
+          // Active tab styling: merges seamlessly with paper stock
+          tab.classList.remove('bg-powderLime', 'bg-risoViolet', 'bg-sunnyYellow');
+          tab.classList.add('bg-paper', 'translate-y-[2px]', 'shadow-none');
+          tab.setAttribute('aria-selected', 'true');
+
+          // Active page dot
+          dot.classList.remove('bg-white');
+          dot.classList.add('bg-risoPink', 'scale-110');
+        } else {
+          section.classList.add('hidden');
+
+          // Inactive tab styling
+          tab.classList.remove('bg-paper', 'translate-y-[2px]');
+          tab.classList.add(tabDefaultColors[i]);
+          tab.setAttribute('aria-selected', 'false');
+
+          // Inactive page dot
+          dot.classList.remove('bg-risoPink', 'scale-110');
+          dot.classList.add('bg-white');
+        }
+      }
+
+      // Update header metadata indicator
+      document.getElementById('spread-indicator').textContent = spreadLabels[index];
+
+      // Update Prev / Next button states
+      document.getElementById('btn-prev').disabled = index === 0;
+      document.getElementById('btn-next').disabled = index === totalSpreads - 1;
+
+      // Smooth scroll top on mobile if user scrolled down
+      if (window.innerWidth < 1024) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
 
-    // Toast notification controller
+    function prevSpread() {
+      switchSpread(currentSpread - 1);
+    }
+
+    function nextSpread() {
+      switchSpread(currentSpread + 1);
+    }
+
+    /**
+     * Toggles Risograph ink plate misregistration effect across the zine.
+     */
+    function toggleMisregister() {
+      const isActive = document.body.classList.toggle('misregister-active');
+      const label = document.getElementById('misregister-label');
+      const dot = document.getElementById('misregister-dot');
+      const btn = document.getElementById('misregister-btn');
+
+      if (isActive) {
+        label.textContent = 'ON';
+        dot.classList.remove('bg-gray-400');
+        dot.classList.add('bg-risoPink');
+        btn.classList.add('bg-sunnyYellow');
+        showToast('Print Proof Mode: Riso ink plates shifted!');
+      } else {
+        label.textContent = 'OFF';
+        dot.classList.remove('bg-risoPink');
+        dot.classList.add('bg-gray-400');
+        btn.classList.remove('bg-sunnyYellow');
+        showToast('Print Proof Mode: Ink plates aligned.');
+      }
+    }
+
+    /**
+     * Copies hello@byskate.com to clipboard using execCommand fallback for iFrame safety.
+     */
+    function copyEmail() {
+      const email = 'hello@byskate.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+
+      try {
+        document.execCommand('copy');
+        showToast('Copied hello@byskate.com to clipboard!');
+      } catch (err) {
+        showToast('Email: hello@byskate.com');
+      } finally {
+        document.body.removeChild(tempInput);
+      }
+    }
+
+    /**
+     * Displays a non-blocking Riso toast message.
+     */
     let toastTimer = null;
     function showToast(message) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toast-msg');
-      toastMsg.textContent = message;
-      toast.classList.remove('hidden');
+      const toast = document.getElementById('riso-toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
 
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 3200);
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2600);
     }
 
-    // Focus active OS window & highlight taskbar tab
-    function focusWindow(winId) {
-      document.querySelectorAll('.pixel-window').forEach(w => w.classList.remove('window-focused'));
-      const target = document.getElementById(winId);
-      if (target) {
-        target.classList.add('window-focused');
-      }
-      document.querySelectorAll('.taskbar-tab').forEach(tab => {
-        if (tab.getAttribute('data-tab') === winId) {
-          tab.classList.add('active');
-        } else {
-          tab.classList.remove('active');
-        }
-      });
-    }
-
-    // Minimize / restore window body
-    function toggleMinimize(bodyId) {
-      const body = document.getElementById(bodyId);
-      if (!body) return;
-      body.classList.toggle('hidden');
-    }
-
-    // Start menu toggle
-    function toggleStartMenu() {
-      const menu = document.getElementById('start-menu');
-      const btn = document.getElementById('start-btn');
-      const isHidden = menu.classList.contains('hidden');
-      if (isHidden) {
-        menu.classList.remove('hidden');
-        btn.setAttribute('aria-expanded', 'true');
-      } else {
-        menu.classList.add('hidden');
-        btn.setAttribute('aria-expanded', 'false');
-      }
-    }
-
-    function closeStartMenu() {
-      const menu = document.getElementById('start-menu');
-      const btn = document.getElementById('start-btn');
-      menu.classList.add('hidden');
-      btn.setAttribute('aria-expanded', 'false');
-    }
-
-    document.addEventListener('click', (e) => {
-      const menu = document.getElementById('start-menu');
-      const btn = document.getElementById('start-btn');
-      if (!menu.contains(e.target) && !btn.contains(e.target)) {
-        closeStartMenu();
-      }
-    });
-
-    // Live OS Taskbar Clock
-    function updateClock() {
-      const clockEl = document.getElementById('os-clock');
-      if (!clockEl) return;
-      const now = new Date();
-      clockEl.textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-    }
-    updateClock();
-    setInterval(updateClock, 15000);
-
-    // Sound-free Magical Sparkle Cursor Trail
-    let sparklesEnabled = true;
-    let lastSparkleTime = 0;
-    const sparkleChars = ['✦', '✧', '★', '·', '˚'];
-    const sparkleColors = ['#FF9CE3', '#7CE8FF', '#D0FFA4', '#FFFFFF', '#E8A0FF'];
-
-    function toggleSparkles() {
-      sparklesEnabled = !sparklesEnabled;
-      const toggleBtn = document.getElementById('sparkle-toggle');
-      toggleBtn.style.opacity = sparklesEnabled ? '1' : '0.35';
-      showToast(sparklesEnabled ? 'Cursor sparkles ON ✦' : 'Cursor sparkles OFF');
-    }
-
-    document.addEventListener('pointermove', (e) => {
-      if (!sparklesEnabled) return;
-      const now = Date.now();
-      if (now - lastSparkleTime < 65) return;
-      lastSparkleTime = now;
-
-      const el = document.createElement('span');
-      el.className = 'magic-sparkle';
-      el.textContent = sparkleChars[Math.floor(Math.random() * sparkleChars.length)];
-      el.style.left = `${e.clientX}px`;
-      el.style.top = `${e.clientY}px`;
-      el.style.fontSize = `${10 + Math.floor(Math.random() * 8)}px`;
-      el.style.color = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
-      document.body.appendChild(el);
-
-      setTimeout(() => {
-        if (el.parentNode) el.parentNode.removeChild(el);
-      }, 750);
-    });
-
-    // Booking modal controls
-    function openBookingModal(tierLabel) {
-      const modal = document.getElementById('booking-modal');
-      const textarea = document.getElementById('modal-pitch-text');
-      const pitch = `Hey Skate! I'd love to book a ${tierLabel} drop today.\n\n• What I want people to FEEL: [insert 2–3 words]\n• My link / handle: [insert link]\n\nLet me know where to send payment so we can kick off!`;
-      textarea.value = pitch;
+    /**
+     * Modal controls for the Studio Project Brief builder.
+     */
+    function openBriefModal() {
+      const modal = document.getElementById('brief-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      copyText(pitch, `Copied pitch for ${tierLabel}!`);
     }
 
-    function closeBookingModal() {
-      const modal = document.getElementById('booking-modal');
+    function closeBriefModal() {
+      const modal = document.getElementById('brief-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
-    function copyModalPitch() {
-      const text = document.getElementById('modal-pitch-text').value;
-      copyText(text, 'Pitch copied! Ready to paste in DM.');
+    function submitProjectBrief(e) {
+      e.preventDefault();
+      const service = document.getElementById('brief-service').value;
+      const name = document.getElementById('brief-name').value.trim();
+      const notes = document.getElementById('brief-notes').value.trim();
+
+      const subject = encodeURIComponent(`[BySkate Studio] ${service} — ${name}`);
+      const body = encodeURIComponent(
+        `Hi Skate,\n\nName / Studio: ${name}\nSelected Sprint: ${service}\n\nProject Details:\n${notes}\n\nSent via byskate.com Riso Zine`
+      );
+
+      closeBriefModal();
+      showToast('Opening mailto draft for hello@byskate.com...');
+      window.location.href = `mailto:hello@byskate.com?subject=${subject}&body=${body}`;
     }
 
-    // Tier selection handler
-    function selectTierAndCopy(name, price, turnaround) {
-      const briefSelect = document.getElementById('brief-tier');
-      const targetVal = `${name} (${price})`;
-      for (let i = 0; i < briefSelect.options.length; i++) {
-        if (briefSelect.options[i].value === targetVal) {
-          briefSelect.selectedIndex = i;
-          break;
-        }
-      }
-      openBookingModal(`${name} (${price} • ${turnaround})`);
-    }
-
-    // Magical Aesthetic & UX Translator Presets
-    const moodPresets = {
-      vapor: {
-        title: 'Magical Vaporwave // 4:20 AM Sky',
-        desc: 'Electric cerulean skies, pastel pink clouds, stepped pixel windows, and dreamy twilight gradients that turn clicks into instant nostalgia.',
-        tier: '30-Min Landing Page ($150)',
-        swatches: [
-          { hex: '#0080FF', name: 'Sky' },
-          { hex: '#FF9CE3', name: 'Pastel' },
-          { hex: '#9D7BFF', name: 'Magic' },
-          { hex: '#000181', name: 'Royal' }
-        ],
-        feelingLabel: 'Magical Vaporwave & dreamy Win95 sunset nostalgia'
-      },
-      y2k: {
-        title: 'Y2K Zine Pop // Tactile Sticker',
-        desc: 'High-contrast royal blue borders, electric lime & violet highlights, sticker badges, and playful OS windows that make visitors smile.',
-        tier: '30-Min Landing Page ($150)',
-        swatches: [
-          { hex: '#D0FFA4', name: 'Lime' },
-          { hex: '#E8A0FF', name: 'Violet' },
-          { hex: '#7CE8FF', name: 'Cyan' },
-          { hex: '#000181', name: 'Night' }
-        ],
-        feelingLabel: 'Y2K nostalgia & tactile zine craft'
-      },
-      cozy: {
-        title: 'Pastel Cloud Haven // Soft & Magnetic',
-        desc: 'Dreamy pink cotton-candy clouds, crescent moon accents, and warm micro-copy that feels like hanging out in a favorite late-night stream.',
-        tier: 'Fourthwall Merch Line ($250)',
-        swatches: [
-          { hex: '#FFD6F4', name: 'Cloud' },
-          { hex: '#FFA8E8', name: 'Blush' },
-          { hex: '#7CE8FF', name: 'Mist' },
-          { hex: '#1D2299', name: 'Ink' }
-        ],
-        feelingLabel: 'Cozy, dreamy & magnetic community warmth'
-      },
-      cyber: {
-        title: 'Cobalt Cyber-Pro // Electric Signal',
-        desc: 'Crisp pixel geometry, cerulean & cyan highlights, sharp hierarchy, and instant credibility for AI tools, dev utilities, and Web3 drops.',
-        tier: '3-Hour Full Site + Brand ($450)',
-        swatches: [
-          { hex: '#000181', name: 'Deep' },
-          { hex: '#006EE9', name: 'Cobalt' },
-          { hex: '#7CE8FF', name: 'Neon' },
-          { hex: '#FFFFFF', name: 'Pure' }
-        ],
-        feelingLabel: 'Electric, sleek & high-signal cyber-pro clarity'
-      },
-      arcade: {
-        title: 'Chaotic Arcade // Indie Boss Battle',
-        desc: 'Punchy pixel fonts, bold high-contrast cards, interactive toys front-and-center, and zero corporate stiffness.',
-        tier: '10-Min Brand Mark ($50)',
-        swatches: [
-          { hex: '#D0FFA4', name: 'Acid' },
-          { hex: '#FF9CE3', name: 'Pop' },
-          { hex: '#006EE9', name: 'Blue' },
-          { hex: '#000181', name: 'Frame' }
-        ],
-        feelingLabel: 'Chaotic arcade genius & high-craft indie energy'
-      }
-    };
-
-    let activeMoodKey = 'vapor';
-
-    function renderAestheticGenerator() {
-      const preset = moodPresets[activeMoodKey];
-      const customFeeling = document.getElementById('custom-feeling').value.trim();
-      const handle = document.getElementById('project-handle').value.trim() || '@myhandle';
-      const finalFeeling = customFeeling || preset.feelingLabel;
-
-      document.getElementById('preview-title').textContent = preset.title;
-      document.getElementById('preview-desc').textContent = preset.desc;
-      document.getElementById('preview-tier-badge').textContent = preset.tier;
-
-      const swatchContainer = document.getElementById('preview-swatches');
-      swatchContainer.innerHTML = preset.swatches.map(s => {
-        const isDark = ['#000181', '#006EE9', '#0080FF', '#1D2299'].includes(s.hex);
-        return `
-          <div class="border-2 border-royal p-1.5 text-center shadow-[2px_2px_0px_#000181]" style="background-color: ${s.hex}; color: ${isDark ? '#FFFFFF' : '#000181'};">
-            <span class="block font-pixel text-[10px] font-bold">${s.name}</span>
-            <span class="block font-mono text-[9px] opacity-90">${s.hex}</span>
-          </div>
-        `;
-      }).join('');
-
-      const pitchText = `Hey Skate! Checked out byskate.com—I want people to FEEL "${finalFeeling}" when they see my project (${handle}).\n\nI'm eyeing the ${preset.tier} drop. Are you free to ship this today?`;
-      document.getElementById('generated-pitch').value = pitchText;
-    }
-
-    document.querySelectorAll('.mood-chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeMoodKey = btn.getAttribute('data-mood');
-        document.querySelectorAll('.mood-chip').forEach(b => {
-          b.classList.remove('bg-pinkpop');
-          b.classList.add('bg-white');
-        });
-        btn.classList.remove('bg-white');
-        btn.classList.add('bg-pinkpop');
-        renderAestheticGenerator();
-      });
-    });
-
-    document.getElementById('custom-feeling').addEventListener('input', renderAestheticGenerator);
-    document.getElementById('project-handle').addEventListener('input', renderAestheticGenerator);
-
-    function copyGeneratedPitch() {
-      const pitch = document.getElementById('generated-pitch').value;
-      copyText(pitch, 'Project brief copied! Paste it in a DM to Skate.');
-    }
-
-    function copyQuickBrief() {
-      const tier = document.getElementById('brief-tier').value;
-      const essence = document.getElementById('brief-essence').value.trim() || '[describe the feeling]';
-      const link = document.getElementById('brief-link').value.trim() || '[insert handle/link]';
-
-      const brief = `BYSKATE.OS ORDER BRIEF\n• Spell Tier: ${tier}\n• Desired Feeling: ${essence}\n• Social / Project Link: ${link}\n\nReady to lock in today's slot!`;
-      copyText(brief, 'Order brief copied! Ready to send.');
-    }
-
-    document.getElementById('booking-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'booking-modal') {
-        closeBookingModal();
-      }
-    });
-
+    // Keyboard Left/Right Arrow support for flipping spreads when not typing in inputs
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeBookingModal();
-        closeStartMenu();
-      }
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight') nextSpread();
+      if (e.key === 'ArrowLeft') prevSpread();
+      if (e.key === 'Escape') closeBriefModal();
     });
 
-    renderAestheticGenerator();
+    // Initialize state on load
+    window.addEventListener('DOMContentLoaded', () => {
+      switchSpread(0);
+    });
   </script>
 </body>
 </html>
